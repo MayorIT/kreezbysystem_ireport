@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <title>Head Admin — Permissions</title>
+    <link rel="stylesheet" href="../css/pages/admin/admin.css">
+    <link rel="stylesheet" href="../css/shared/admin-icon-sidebar.css?v=20260927active">
+    <link rel="stylesheet" href="../css/shared/expandable-nav-tabs.css">
+    <link rel="stylesheet" href="../css/pages/customer/report_issue-customer.css">
+    <link rel="stylesheet" href="../css/pages/head_admin/head-admin.css?v=20261006perm">
+</head>
+<body>
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <div class="expandable-nav-tabs">
+        </div>
+        <button type="button" class="notification-pill" aria-label="Notifications">🔔</button>
+        <div class="user-dropdown">
+            <button type="button" class="user-dropdown-pill" id="user-dropdown-trigger">
+                <span style="background:#fff; width:18px; height:18px; border-radius:50%; display:inline-block;"></span>
+                Head Admin ▾
+            </button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                                <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="core-viewport-wrapper">
+    <aside class="dark-sidebar-panel" aria-label="Head Admin navigation"></aside>
+    <main class="workspace-view-canvas">
+        <div class="page-shell">
+            <div class="report-panel">
+                <div class="report-header">
+                    <span class="report-kicker">Permissions</span>
+                    <h1>What each account can open</h1>
+                    <p>Choose which modules each account can open. Dashboard stays available so there is always a home page.</p>
+                </div>
+                <div class="report-body">
+                <div class="permissions-switch" role="tablist" aria-label="Permission group">
+                    <span class="permissions-switch-thumb" aria-hidden="true"></span>
+                    <button type="button" role="tab" id="permissions-tab-admin" aria-controls="admin-permissions-root" aria-selected="true">Admin</button>
+                    <button type="button" role="tab" id="permissions-tab-staff" aria-controls="staff-permissions-root" aria-selected="false">Staff</button>
+                </div>
+                <section class="permissions-section" id="admin-permissions-root" role="tabpanel" aria-label="Admin permissions">
+                    <div class="settings-split-grid">
+                        <div class="roles-navigator-card">
+                            <div class="roles-navigator-title">Admin accounts</div>
+                            <div data-account-list>
+                            <button type="button" class="role-selection-pill active-role" data-admin-id="ailore">Ailore Embalzado<br><span class="staff-task-hint">ailore_admin · Marketing</span></button>
+                            </div>
+                        </div>
+                        <div class="inbox-list-card">
+                            <div class="panel-card-title-bar">
+                                <h3 id="permissions-panel-title">Module access — Ailore Embalzado</h3>
+                                <button type="button" class="btn-save-permissions" id="btn-save-permissions">Save Permissions</button>
+                            </div>
+                            <table class="matrix-table">
+                                <thead>
+                                    <tr>
+                                        <th>Task / Module</th>
+                                        <th class="center-align">Allow Access</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="permissions-matrix-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section class="permissions-section is-hidden" id="staff-permissions-root" role="tabpanel" aria-label="Staff permissions" hidden>
+                    <div class="settings-split-grid">
+                        <div class="roles-navigator-card">
+                            <div class="roles-navigator-title">Staff accounts</div>
+                            <p class="archived-empty">No staff accounts yet.</p>
+                        </div>
+                        <div class="inbox-list-card">
+                            <div class="panel-card-title-bar">
+                                <h3 id="staff-permissions-panel-title">No staff accounts</h3>
+                                <button type="button" class="btn-save-permissions" id="staff-btn-save-permissions">Save Permissions</button>
+                            </div>
+                            <table class="matrix-table">
+                                <thead>
+                                    <tr>
+                                        <th>Task / Module</th>
+                                        <th class="center-align">Allow Access</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-permissions-matrix-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/maintenance-settings.js?v=20261018accounts"></script>
+<script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+<script src="../js/admin-permissions.js?v=20261020menu"></script>
+<script src="../js/staff-permissions.js?v=20261022menu4"></script>
+<script>
+if (window.KreezbyStaffPermissions) {
+    KreezbyStaffPermissions.initPermissionsEditor(document.getElementById('staff-permissions-root'));
+}
+(function () {
+    var switcher = document.querySelector('.permissions-switch');
+    var adminBtn = document.getElementById('permissions-tab-admin');
+    var staffBtn = document.getElementById('permissions-tab-staff');
+    var adminPanel = document.getElementById('admin-permissions-root');
+    var staffPanel = document.getElementById('staff-permissions-root');
+    if (!switcher || !adminBtn || !staffBtn || !adminPanel || !staffPanel) return;
+
+    function show(group) {
+        var staff = group === 'staff';
+        switcher.classList.toggle('is-staff', staff);
+        adminPanel.classList.toggle('is-hidden', staff);
+        staffPanel.classList.toggle('is-hidden', !staff);
+        adminPanel.hidden = staff;
+        staffPanel.hidden = !staff;
+        adminBtn.setAttribute('aria-selected', staff ? 'false' : 'true');
+        staffBtn.setAttribute('aria-selected', staff ? 'true' : 'false');
+    }
+
+    adminBtn.addEventListener('click', function () { show('admin'); });
+    staffBtn.addEventListener('click', function () { show('staff'); });
+    show('admin');
+})();
+</script>
+<script src="../js/admin-sidebar.js?v=20261022menu4"></script>
+<script src="../js/sidebar-toggle.js?v=20260927row"></script>
+</body>
+</html>

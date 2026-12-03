@@ -1,0 +1,1804 @@
+/* Phone layout — keep page designs, only fit the shell to a narrow screen */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.kreezby-nav-scrim {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1350;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: rgba(15, 23, 42, 0.48);
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 900px) {
+    html,
+    body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    body {
+        --kreezby-admin-header-height: 56px;
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    img,
+    video,
+    iframe,
+    canvas,
+    svg {
+        max-width: 100%;
+    }
+
+    img,
+    video {
+        height: auto;
+    }
+
+    .core-viewport-wrapper,
+    .system-dashboard-wrapper,
+    .workspace-view-canvas,
+    .content-workspace,
+    .page-shell,
+    .checkout-container,
+    main,
+    .panel-data-card,
+    .card-body-padded {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    body.kreezby-nav-open {
+        overflow: hidden;
+    }
+
+    body.kreezby-nav-open .kreezby-nav-scrim {
+        display: block;
+    }
+
+    /* One-row header: menu, logo, notifications + account */
+    .top-navbar-node {
+        position: sticky;
+        top: 0;
+        z-index: 1300;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 56px;
+        padding: 8px 12px;
+        padding-top: calc(8px + env(safe-area-inset-top));
+        box-sizing: border-box;
+    }
+
+    .top-navbar-node > .hamburger-toggle {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        order: 0;
+    }
+
+    .top-navbar-node > .brand-logo-panel {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 34vw;
+        overflow: hidden;
+        order: 1;
+    }
+
+    .top-navbar-node > .brand-logo-panel img {
+        height: 32px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: left center;
+        display: block;
+    }
+
+    .top-navbar-node > .top-nav-links-right {
+        flex: 0 1 auto;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 6px;
+        margin-left: auto;
+        order: 2;
+        position: relative;
+        z-index: 2;
+    }
+
+    .top-navbar-node .notification-popover-root,
+    .top-navbar-node .notification-pill,
+    .top-navbar-node .expandable-nav-tabs,
+    .top-navbar-node .user-dropdown {
+        position: relative;
+        flex: 0 0 auto;
+    }
+
+    .top-navbar-node .top-nav-links-right > a.top-nav-item:not(.home-badge):not(.is-icon-only),
+    .top-navbar-node .top-nav-links-right > a.expandable-nav-tab:not(.home-badge):not(.is-icon-only) {
+        display: none !important;
+    }
+
+    .top-navbar-node .expandable-nav-tabs,
+    .top-navbar-node .top-nav-links-right > a.home-badge,
+    .top-navbar-node .top-nav-links-right > a.is-icon-only,
+    .top-navbar-node .expandable-nav-tabs > a.home-badge,
+    .top-navbar-node .expandable-nav-tabs > a.is-icon-only {
+        display: inline-flex !important;
+    }
+
+    .top-navbar-node .expandable-nav-tabs {
+        display: flex !important;
+    }
+
+    .user-dropdown-pill,
+    button.user-dropdown-pill {
+        min-width: 0 !important;
+        max-width: 28vw !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .top-navbar-node > .hamburger-toggle ~ .top-nav-links-right .hamburger-toggle {
+        display: none !important;
+    }
+
+    .top-nav-links-right:has(.notification-popover-root) > .notification-pill {
+        display: none !important;
+    }
+
+    .user-dropdown-menu {
+        right: 0;
+        left: auto;
+        width: min(220px, calc(100vw - 24px));
+    }
+
+    .customer-report-header-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .nav-actions .nav-btn__label {
+        display: none;
+    }
+
+    /* Off-canvas module menu — do not keep a 256px sidebar on phones */
+    .core-viewport-wrapper,
+    .system-dashboard-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    aside.dark-sidebar-panel,
+    aside.sidebar-panel,
+    aside.kreezby-icon-sidebar,
+    aside.dark-sidebar-panel.kreezby-icon-sidebar,
+    aside.dark-sidebar-panel.kreezby-sidebar-ready,
+    body.sidebar-collapsed aside.dark-sidebar-panel,
+    body.sidebar-collapsed aside.sidebar-panel,
+    body.sidebar-collapsed aside.kreezby-icon-sidebar,
+    body.sidebar-collapsed aside.dark-sidebar-panel.kreezby-icon-sidebar,
+    body.sidebar-collapsed aside.dark-sidebar-panel.kreezby-sidebar-ready,
+    .sidebar-collapsed aside.dark-sidebar-panel.kreezby-icon-sidebar,
+    .sidebar-collapsed aside.dark-sidebar-panel.kreezby-sidebar-ready {
+        position: fixed !important;
+        top: var(--kreezby-admin-header-height, 56px) !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        height: calc(100dvh - var(--kreezby-admin-header-height, 56px)) !important;
+        max-height: none !important;
+        width: min(280px, 86vw) !important;
+        min-width: min(280px, 86vw) !important;
+        max-width: min(280px, 86vw) !important;
+        z-index: 1400 !important;
+        transform: translateX(-110%) !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: none !important;
+        margin: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    body.kreezby-nav-open aside.dark-sidebar-panel,
+    body.kreezby-nav-open aside.sidebar-panel,
+    body.kreezby-nav-open aside.kreezby-icon-sidebar,
+    body.kreezby-nav-open aside.dark-sidebar-panel.kreezby-icon-sidebar,
+    body.kreezby-nav-open aside.dark-sidebar-panel.kreezby-sidebar-ready,
+    body.kreezby-nav-open.sidebar-collapsed aside.dark-sidebar-panel,
+    body.kreezby-nav-open.sidebar-collapsed aside.kreezby-icon-sidebar,
+    body.kreezby-nav-open.sidebar-collapsed aside.dark-sidebar-panel.kreezby-icon-sidebar {
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    body.kreezby-nav-open .kreezby-sidebar-nav-label {
+        opacity: 1 !important;
+        max-width: none !important;
+        overflow: visible !important;
+        pointer-events: auto !important;
+    }
+
+    aside .kreezby-sidebar-nav-icon svg {
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+    }
+
+    main.workspace-view-canvas,
+    main.workspace-canvas,
+    .page-shell {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .dashboard-split-layout,
+    .settings-split-grid,
+    .head-admin-cards,
+    .report-layout,
+    .inbox-stats,
+    .manual-detail-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px;
+    }
+
+    .po-table-scroll-wrap,
+    .recv-table-scroll-wrap,
+    .table-scroll,
+    .matrix-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+
+    .po-order-tabs,
+    .bo-order-tabs,
+    #ai-filter-pills,
+    #stocklevel-filter-pills,
+    .ai-filter-pills,
+    .forecast-sub-tabs-row,
+    .maintenance-directory-tabs-row {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Stop iOS zooming form fields without stretching table cells */
+    .auth-card input,
+    .auth-card select,
+    .auth-card textarea,
+    .report-body input,
+    .report-body select,
+    .report-body textarea,
+    .page-shell input:not([type="checkbox"]):not([type="radio"]),
+    .page-shell select,
+    .page-shell textarea {
+        font-size: 16px;
+    }
+
+    .auth-shell__center {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .auth-card,
+    .auth-card--wide,
+    .auth-container,
+    .splash-card {
+        max-width: min(28rem, calc(100vw - 24px));
+        box-sizing: border-box;
+    }
+
+    .cart-sidebar {
+        width: min(100vw, 420px);
+        max-width: 100vw;
+    }
+
+    /* Module pages (PO, receiving, BO, returns, sales) — phone layout, not a squeezed desktop */
+    turbo-frame#kreezby-main-content,
+    .kreezby-turbo-main,
+    .core-viewport-wrapper,
+    .panel-data-card,
+    .po-tabbed-card,
+    .bo-tabbed-card,
+    .order-list-card {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .po-tabbed-card > *,
+    .bo-tabbed-card > *,
+    .po-tab-panel,
+    .bo-tab-panel {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    main.workspace-view-canvas,
+    main.workspace-canvas {
+        padding: 12px 10px 24px !important;
+    }
+
+    .dashboard-split-layout {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .dashboard-split-layout > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .panel-card-title-bar,
+    .po-tabbed-card .panel-card-title-bar,
+    .order-list-card .panel-card-title-bar {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        align-items: center;
+        padding: 12px 14px !important;
+    }
+
+    .card-body-padded {
+        padding: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        box-sizing: border-box;
+    }
+
+    .datatable-filters-line {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        margin-bottom: 12px;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .search-field-wrap,
+    .search-field-wrap input,
+    .datatable-filters-line input,
+    .po-tabbed-card .search-field-wrap input {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .po-order-tabs,
+    .bo-order-tabs {
+        padding: 8px !important;
+        gap: 6px;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+    }
+
+    .po-order-tab,
+    .bo-order-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 10px 12px !important;
+        font-size: 13px;
+    }
+
+    .panel-data-card.po-tabbed-card,
+    .panel-data-card.bo-tabbed-card,
+    .po-tabbed-card,
+    .bo-tabbed-card,
+    .order-list-card {
+        overflow: hidden !important;
+    }
+
+    .po-table-scroll-wrap,
+    .recv-table-scroll-wrap,
+    .table-scroll,
+    .po-tabbed-card .po-table-scroll-wrap {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        display: block;
+    }
+
+    .po-table-scroll-wrap table.data-display-table,
+    .recv-table-scroll-wrap table.data-display-table,
+    .form-modal-box .data-display-table,
+    .details-container-view .data-display-table,
+    table.data-display-table,
+    .data-display-table {
+        min-width: 520px !important;
+    }
+
+    .data-display-table {
+        font-size: 12px;
+    }
+
+    .system-modal-backdrop {
+        align-items: flex-end !important;
+        padding: 0 !important;
+        justify-content: center;
+        z-index: 1500 !important;
+    }
+
+    .form-modal-box,
+    .sheet-editor-modal-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: min(96dvh, 100%) !important;
+        margin: 0 !important;
+        border-radius: 16px 16px 0 0 !important;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        overflow: hidden !important;
+    }
+
+    .modal-form-body {
+        padding: 14px !important;
+        max-height: none !important;
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+        flex: 1 1 auto;
+    }
+
+    .form-inputs-row-grid,
+    .item-entry-builder-bar,
+    .details-header-meta-block {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    .item-entry-builder-bar {
+        align-items: stretch !important;
+        padding: 12px !important;
+    }
+
+    .item-entry-builder-bar .btn-call-to-action {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .modal-action-footer-panel,
+    .details-action-footer-row {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        justify-content: stretch !important;
+    }
+
+    .modal-action-footer-panel .btn-modal-cancel,
+    .modal-action-footer-panel .btn-modal-save,
+    .details-action-footer-row .btn-viewer-tool {
+        flex: 1 1 calc(50% - 8px);
+        min-height: 44px;
+    }
+
+    .details-container-view,
+    .details-inspection-sheet {
+        padding: 16px 14px 18px !important;
+        overflow: visible !important;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .details-header-meta-block > div {
+        border: 0 !important;
+        border-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .meta-data-line {
+        margin: 0 0 14px !important;
+        line-height: 1.45;
+    }
+
+    .meta-data-line strong {
+        display: block !important;
+        width: auto !important;
+        margin-bottom: 3px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #8d6e63;
+    }
+
+    .viewer-table-title {
+        margin: 18px 0 12px !important;
+    }
+
+    .details-dynamic-footer-status {
+        margin-top: 14px !important;
+    }
+
+    .notification-modal-box {
+        width: calc(100vw - 16px) !important;
+        max-width: 100% !important;
+        margin: 8px;
+        box-sizing: border-box;
+    }
+
+    /* All HTML pages — stack desktop splits, keep tables inside the phone */
+    [class*="split-layout"],
+    [class*="split-grid"],
+    [class*="split-columns"] {
+        grid-template-columns: 1fr !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    [class*="split-layout"] > *,
+    [class*="split-grid"] > *,
+    [class*="split-columns"] > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    [class*="builder-bar"] {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        align-items: stretch !important;
+    }
+
+    [class*="table-scroll"],
+    [class*="-scroll-wrap"],
+    [class*="sheet-scroll"] {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        display: block;
+    }
+
+    .inbox-split-layout,
+    .inbox-resizable-group {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 0 !important;
+        height: auto !important;
+        max-width: 100% !important;
+    }
+
+    .inbox-split-layout {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        min-height: 0 !important;
+    }
+
+    .chat-threads-sidebar,
+    .inbox-chat-list-panel,
+    .inbox-chat-main-panel {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-right: none;
+    }
+
+    .chat-threads-sidebar,
+    .inbox-chat-list-panel {
+        max-height: 38vh;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .ai-metrics-row,
+    .sl-kpi-row,
+    .head-admin-cards,
+    .inbox-stats,
+    .customer-inbox-guides,
+    .profile-status-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .sl-mid-row,
+    .sl-bottom-row,
+    .analysis-split-columns-layout,
+    .form-grid,
+    .customer-info-grid,
+    .report-settings-grid,
+    .shipping-grid,
+    .checkout-container,
+    .profile-row,
+    .address-layout,
+    .security-layout,
+    .about-grid,
+    .flavor-grid,
+    .menu-grid,
+    .shop-category__grid,
+    .manual-sheet-footer,
+    .settings-split-grid,
+    .report-layout,
+    .manual-detail-layout {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    .checkout-container {
+        margin: 12px auto !important;
+        padding: 0 10px !important;
+    }
+
+    .checkout-section,
+    .report-body,
+    .page-shell {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .page-shell {
+        padding-top: 12px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .sl-search-input,
+    .sidebar-search-container input {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .manual-sheet-scroll {
+        overflow-x: auto !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #profile-settings-modal,
+    .notification-modal-overlay .notification-modal-box {
+        width: calc(100vw - 16px) !important;
+        max-width: 100% !important;
+        margin: 8px auto;
+        box-sizing: border-box;
+    }
+
+    .form-actions,
+    .checkout-actions,
+    .report-header,
+    .manual-sheet-header,
+    .sl-toolbar,
+    .sheet-toolbar {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .cart-sidebar {
+        width: min(100vw, 420px) !important;
+        max-width: 100vw !important;
+    }
+
+    /* Food-chain phone shell: one row, stacked cards, no sideways page scroll */
+    .top-navbar-node > .hamburger-toggle {
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 999px !important;
+        background: #ffca28 !important;
+        color: #1f1f1f !important;
+    }
+
+    .kreezby-welcome,
+    .kreezby-welcome-copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .kreezby-welcome-photo,
+    .kreezby-welcome-photo img,
+    .kreezby-welcome img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: 220px !important;
+        object-fit: cover;
+        border-radius: 18px;
+    }
+
+    .kreezby-welcome-copy h2 {
+        font-size: 28px !important;
+        line-height: 1.15 !important;
+    }
+
+    .permissions-switch {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 16px !important;
+    }
+
+    .permissions-switch button {
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .settings-split-grid,
+    .roles-navigator-card,
+    .inbox-list-card,
+    .report-panel,
+    .report-body,
+    .report-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .role-selection-pill {
+        min-height: 44px;
+    }
+
+    .report-body,
+    .inbox-list-card,
+    .panel-data-card,
+    .card-body-padded,
+    .matrix-table-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .matrix-table,
+    .data-display-table,
+    table.data-display-table {
+        width: max-content !important;
+        min-width: 100% !important;
+        max-width: none !important;
+    }
+
+    .panel-card-title-bar {
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+    }
+
+    .panel-card-title-bar h3 {
+        min-width: 0;
+        flex: 1 1 160px;
+    }
+
+    .po-order-tabs,
+    .bo-order-tabs {
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+    }
+
+    .po-order-tabs .expanding-tab__label,
+    .bo-order-tabs .expanding-tab__label {
+        max-width: 11rem !important;
+        opacity: 1 !important;
+    }
+
+    .panel-data-card.po-tabbed-card,
+    .po-tabbed-card,
+    .po-tabbed-card .card-body-padded,
+    .po-table-scroll-wrap,
+    .po-tabbed-card .po-table-scroll-wrap {
+        overflow: visible !important;
+    }
+
+    .po-table-scroll-wrap table.data-display-table,
+    table.kreezby-phone-cards {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .po-table-scroll-wrap thead,
+    table.kreezby-phone-cards thead {
+        display: none !important;
+    }
+
+    .po-table-scroll-wrap tbody,
+    table.kreezby-phone-cards tbody {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .po-table-scroll-wrap tr,
+    table.kreezby-phone-cards tr {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        border: 1px solid #eadfce;
+        border-radius: 12px;
+        background: #fff;
+        box-sizing: border-box;
+    }
+
+    .po-table-scroll-wrap td,
+    table.kreezby-phone-cards td {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        width: auto !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        padding: 6px 16px !important;
+        line-height: 1.4 !important;
+        border: 0 !important;
+        text-align: right !important;
+        white-space: normal !important;
+        box-sizing: border-box;
+    }
+
+    .po-table-scroll-wrap td::before,
+    table.kreezby-phone-cards td::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        font-weight: 700;
+        color: #5d4037;
+        text-align: left;
+    }
+
+    .po-table-scroll-wrap td[data-label="Account"],
+    table.kreezby-phone-cards td[data-label="Account"],
+    table.kreezby-phone-cards td[data-label="Item Name"],
+    table.kreezby-phone-cards td[data-label*="Entity"],
+    table.kreezby-phone-cards td[data-label*="Customer"] {
+        display: block !important;
+        text-align: left !important;
+    }
+
+    .po-table-scroll-wrap td[data-label="Account"]::before,
+    table.kreezby-phone-cards td[data-label="Account"]::before,
+    table.kreezby-phone-cards td[data-label="Item Name"]::before,
+    table.kreezby-phone-cards td[data-label*="Entity"]::before,
+    table.kreezby-phone-cards td[data-label*="Customer"]::before {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .po-table-scroll-wrap td[data-label="#"],
+    table.kreezby-phone-cards td[data-label="#"] {
+        display: none !important;
+    }
+
+    table.kreezby-phone-cards tfoot {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    table.kreezby-phone-cards tr.kreezby-phone-span,
+    table.kreezby-phone-cards tfoot tr {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 6px 2px !important;
+        margin: 0 !important;
+    }
+
+    table.kreezby-phone-cards tr.kreezby-phone-span td,
+    table.kreezby-phone-cards tfoot td {
+        display: block !important;
+        width: auto !important;
+        padding: 0 !important;
+        text-align: right !important;
+    }
+
+    table.kreezby-phone-cards tr.kreezby-phone-span td:first-child,
+    table.kreezby-phone-cards tfoot td:first-child {
+        text-align: left !important;
+    }
+
+    table.kreezby-phone-cards tr.kreezby-phone-span td::before,
+    table.kreezby-phone-cards tfoot td::before {
+        content: none !important;
+    }
+
+    .details-container-view,
+    .details-inspection-sheet,
+    .details-container-view .data-display-table,
+    .details-inspection-sheet .data-display-table,
+    .details-container-view table.kreezby-phone-cards,
+    .details-inspection-sheet table.kreezby-phone-cards,
+    .details-container-view table.kreezby-phone-cards tbody,
+    .details-inspection-sheet table.kreezby-phone-cards tbody,
+    .details-container-view table.kreezby-phone-cards tr,
+    .details-inspection-sheet table.kreezby-phone-cards tr {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .details-container-view table.kreezby-phone-cards tbody tr:not(.kreezby-phone-span),
+    .details-inspection-sheet table.kreezby-phone-cards tbody tr:not(.kreezby-phone-span) {
+        padding: 12px 14px;
+        margin-bottom: 12px;
+    }
+
+    .details-container-view table.kreezby-phone-cards tbody td,
+    .details-inspection-sheet table.kreezby-phone-cards tbody td {
+        padding: 6px 0 !important;
+    }
+
+    .card-body-padded:has(table.kreezby-phone-cards),
+    .panel-data-card:has(table.kreezby-phone-cards),
+    .po-table-scroll-wrap:has(table.kreezby-phone-cards) {
+        overflow: visible !important;
+    }
+
+    .card-body-padded:has(table.kreezby-phone-cards) {
+        padding: 12px !important;
+    }
+
+    table.kreezby-phone-cards .dict-fields,
+    .po-table-scroll-wrap .dict-fields {
+        margin-top: 1px !important;
+        line-height: 1.2 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .report-header h1 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    .ai-metrics-row,
+    .sl-kpi-row,
+    .head-admin-cards,
+    .inbox-stats,
+    .profile-status-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .maintenance-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Phone: use the screen width, and keep every action button the same size and gap */
+@media (max-width: 900px) {
+    .workspace-container,
+    .content-workspace,
+    .page-shell,
+    main.workspace-view-canvas,
+    main.workspace-canvas,
+    .panel-data-card,
+    .order-list-card,
+    .po-tabbed-card,
+    .bo-tabbed-card,
+    .checkout-container,
+    .report-panel,
+    .kreezby-welcome,
+    .inbox-list-card,
+    .settings-split-grid {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .workspace-container,
+    main.workspace-view-canvas,
+    main.workspace-canvas {
+        padding: 10px 8px 20px !important;
+    }
+
+    .button-group-main,
+    .button-group-origin,
+    .form-actions,
+    .checkout-actions,
+    .modal-action-footer-panel,
+    .details-action-footer-row,
+    .payment-summary__actions,
+    .profile-status-actions,
+    .sl-value-footer-actions,
+    .route-sheet-title-actions,
+    .manual-sheet-footer,
+    .sheet-toolbar,
+    .sl-toolbar,
+    .customer-report-header-actions,
+    .stocks-view-switch,
+    .permissions-switch,
+    .po-order-tabs,
+    .bo-order-tabs,
+    .pricing-chips {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .panel-card-title-bar,
+    .manual-sheet-header,
+    .report-header {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .button-group-main,
+    .button-group-origin,
+    .form-actions,
+    .checkout-actions,
+    .payment-summary__actions,
+    .profile-status-actions {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .button-group-main > button,
+    .button-group-main > a,
+    .button-group-origin > button,
+    .button-group-origin > a,
+    .form-actions > button,
+    .form-actions > a,
+    .checkout-actions > button,
+    .checkout-actions > a,
+    .payment-summary__actions > button,
+    .payment-summary__actions > a,
+    .profile-status-actions > button,
+    .profile-status-actions > a,
+    .modal-action-footer-panel > button,
+    .modal-action-footer-panel > a,
+    .details-action-footer-row > button,
+    .details-action-footer-row > a,
+    .sl-value-footer-actions > button,
+    .route-sheet-title-actions > button,
+    .route-sheet-title-actions > a,
+    .btn-call-to-action,
+    .btn-modal-save,
+    .btn-modal-cancel,
+    .btn-action-primary,
+    .btn-submit-pill,
+    .btn-viewer-tool,
+    .auth-btn,
+    .origin-btn,
+    .checkout-btn,
+    .banner-btn,
+    .add-cart-btn,
+    .btn-guest-action {
+        box-sizing: border-box;
+        min-height: 44px;
+        margin: 0 !important;
+    }
+
+    .button-group-main > button,
+    .button-group-main > a,
+    .button-group-origin > button,
+    .button-group-origin > a,
+    .form-actions > button,
+    .form-actions > a,
+    .checkout-actions > button,
+    .checkout-actions > a,
+    .payment-summary__actions > button,
+    .payment-summary__actions > a,
+    .profile-status-actions > button,
+    .profile-status-actions > a,
+    .btn-action-primary,
+    .btn-submit-pill,
+    .auth-btn,
+    .checkout-btn,
+    .banner-btn {
+        width: 100% !important;
+    }
+
+    .modal-action-footer-panel > button,
+    .modal-action-footer-panel > a,
+    .details-action-footer-row > button,
+    .details-action-footer-row > a,
+    .sl-value-footer-actions > button {
+        flex: 1 1 8.5rem;
+        min-width: 0;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .po-order-tabs,
+    .bo-order-tabs,
+    .permissions-switch,
+    .stocks-view-switch {
+        flex-wrap: nowrap !important;
+    }
+
+    .po-order-tab,
+    .bo-order-tab,
+    .permissions-switch button,
+    .stocks-view-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal;
+        line-height: 1.2;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* Phone pages scroll like a normal site. Desktop shells lock the window and clip the list over the buttons. */
+@media (max-width: 900px) {
+    html,
+    body,
+    body:has(.core-viewport-wrapper),
+    body:has(.system-dashboard-wrapper),
+    body.kreezby-admin-home:has(#admin-dashboard-root) {
+        height: auto !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        margin: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    body.kreezby-nav-open,
+    body.kreezby-nav-open:has(.core-viewport-wrapper),
+    body.kreezby-admin-home.kreezby-nav-open:has(#admin-dashboard-root) {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+    }
+
+    body:has(.core-viewport-wrapper) .core-viewport-wrapper,
+    body:has(.system-dashboard-wrapper) .system-dashboard-wrapper,
+    body.kreezby-admin-home:has(#admin-dashboard-root) .core-viewport-wrapper,
+    .core-viewport-wrapper,
+    .system-dashboard-wrapper,
+    turbo-frame#kreezby-main-content,
+    .kreezby-turbo-main,
+    body:has(.core-viewport-wrapper) main.workspace-view-canvas,
+    body:has(.core-viewport-wrapper) main.workspace-canvas,
+    body.kreezby-admin-home:has(#admin-dashboard-root) main.workspace-view-canvas,
+    main.workspace-view-canvas,
+    main.workspace-canvas {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body:has(.core-viewport-wrapper) [id$="-panel-view"],
+    body:has(.core-viewport-wrapper) [id$="-container-block"],
+    body:has(.core-viewport-wrapper) [id$="-master"],
+    body:has(.core-viewport-wrapper) .panel-data-card,
+    body:has(.core-viewport-wrapper) .po-tabbed-card,
+    body:has(.core-viewport-wrapper) .bo-tabbed-card,
+    body:has(.core-viewport-wrapper) .order-list-card,
+    body:has(.core-viewport-wrapper) .po-list-body,
+    body:has(.core-viewport-wrapper) .card-body-padded,
+    body:has(.core-viewport-wrapper) .po-table-scroll-wrap,
+    body:has(.core-viewport-wrapper) .recv-table-scroll-wrap,
+    body:has(.core-viewport-wrapper) .table-scroll,
+    body:has(.core-viewport-wrapper) .matrix-table-wrap {
+        flex: none !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .po-list-toolbar,
+    .datatable-filters-line,
+    .datatable-footer-line,
+    .fr-records,
+    .fr-records__grid {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .datatable-footer-line,
+    .po-list-toolbar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .po-list-toolbar .search-field-wrap,
+    .po-list-toolbar .search-field-wrap input,
+    .datatable-filters-line input,
+    .datatable-filters-line select,
+    .fr-field,
+    .fr-field input,
+    .fr-field select,
+    .fr-field textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .fr-fields,
+    .fr-card--materials .fr-fields,
+    .form-inputs-row-grid,
+    .form-grid,
+    .customer-info-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .fr-field--wide {
+        grid-column: auto !important;
+    }
+
+    .fr-field input,
+    .fr-field select,
+    .fr-btn {
+        height: 44px !important;
+        font-size: 16px !important;
+    }
+
+    .fr-btn,
+    .fr-actions {
+        width: 100% !important;
+        white-space: normal !important;
+    }
+
+    .form-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    main.workspace-view-canvas,
+    main.workspace-canvas {
+        padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* Phone fit: use the screen, wrap words, and keep sheets from painting on top of each other */
+@media (max-width: 900px) {
+    h1, h2, h3, h4, p, li, label, td, th, button, a, span {
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    main.workspace-view-canvas,
+    main.workspace-canvas,
+    .page-shell,
+    .content-workspace {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    .panel-data-card,
+    .order-list-card,
+    .po-tabbed-card,
+    .bo-tabbed-card,
+    .manual-route-sheet-card,
+    .report-panel,
+    .kreezby-welcome {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .menu-grid,
+    .shop-category__grid,
+    .flavor-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .menu-grid h3,
+    .shop-category__grid h3,
+    .product-card h3,
+    .flavor-card h3 {
+        font-size: 15px !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+    }
+
+    table.kreezby-phone-cards td,
+    table.manual-sheet-table td {
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        column-gap: 12px !important;
+        row-gap: 2px !important;
+    }
+
+    table.kreezby-phone-cards td::before,
+    table.manual-sheet-table td::before {
+        flex: 1 1 7.5rem;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal !important;
+        text-align: left;
+        line-height: 1.3;
+    }
+
+    table.manual-sheet-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    table.manual-sheet-table colgroup,
+    table.manual-sheet-table thead {
+        display: none !important;
+    }
+
+    table.manual-sheet-table tbody,
+    table.manual-sheet-table tfoot,
+    table.manual-sheet-table tr {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    table.manual-sheet-table tbody tr,
+    table.manual-sheet-table tfoot tr {
+        margin: 0 0 10px;
+        padding: 8px 12px;
+        border: 1px solid #e4d8c4;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    table.manual-sheet-table td {
+        display: flex !important;
+        justify-content: space-between;
+        width: auto !important;
+        padding: 6px 16px !important;
+        border: 0 !important;
+        text-align: right !important;
+        white-space: normal !important;
+    }
+
+    table.manual-sheet-table td::before {
+        font-weight: 700;
+        color: #5d4037;
+    }
+
+    table.manual-sheet-table tbody td:nth-child(1)::before { content: "#"; }
+    table.manual-sheet-table tbody td:nth-child(2)::before { content: "Location"; }
+    table.manual-sheet-table tbody td:nth-child(3)::before { content: "Account receivable"; }
+    table.manual-sheet-table tbody td:nth-child(4)::before { content: "Cons"; }
+    table.manual-sheet-table tbody td:nth-child(5)::before { content: "COD"; }
+    table.manual-sheet-table tbody td:nth-child(6)::before { content: "Staff"; }
+    table.manual-sheet-table tbody td:nth-child(7)::before { content: "Check"; }
+    table.manual-sheet-table tbody td:nth-child(8)::before { content: "F"; }
+    table.manual-sheet-table tbody td:nth-child(9)::before { content: "P.O"; }
+    table.manual-sheet-table tbody td:nth-child(10)::before { content: "R"; }
+    table.manual-sheet-table tbody td:nth-child(11)::before { content: "Collected"; }
+
+    table.sheet-editor-table {
+        display: table !important;
+        width: max-content !important;
+        min-width: 680px !important;
+        max-width: none !important;
+    }
+
+    table.sheet-editor-table thead { display: table-header-group !important; }
+    table.sheet-editor-table tbody { display: table-row-group !important; }
+    table.sheet-editor-table tfoot { display: table-footer-group !important; }
+
+    table.sheet-editor-table tr {
+        display: table-row !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+
+    table.sheet-editor-table td,
+    table.sheet-editor-table th {
+        display: table-cell !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    table.sheet-editor-table td::before,
+    table.sheet-editor-table th::before {
+        content: none !important;
+    }
+
+    table.kreezby-phone-cards tr,
+    .manual-route-sheet-card,
+    .product-card,
+    .menu-card {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 140px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ai-metrics-row,
+    .sl-kpi-row,
+    .head-admin-cards,
+    .inbox-stats,
+    .profile-status-grid,
+    .dashboard-grid,
+    .maintenance-overview-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Keep text, tables, and borders inside a phone screen. Same pages, same controls. */
+@media (max-width: 900px) {
+    .core-viewport-wrapper,
+    .system-dashboard-wrapper,
+    #kreezby-main-content,
+    main,
+    .page-shell,
+    .content-workspace,
+    .panel-data-card,
+    .order-list-card,
+    .card-body-padded,
+    .auth-shell,
+    .auth-card,
+    .login-panel,
+    .kreezby-welcome,
+    .manual-route-sheet-card,
+    .manual-sheet-scroll,
+    .po-table-scroll-wrap,
+    .recv-table-scroll-wrap {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    img,
+    svg,
+    video,
+    canvas,
+    iframe {
+        max-width: 100%;
+        height: auto;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .top-navbar-node,
+    .shop-header,
+    .customer-header {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    table.kreezby-phone-cards,
+    table.kreezby-phone-cards tbody,
+    table.kreezby-phone-cards tr,
+    table.manual-sheet-table,
+    table.manual-sheet-table tbody,
+    table.manual-sheet-table tr {
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    table.kreezby-phone-cards td,
+    table.manual-sheet-table td,
+    table.kreezby-phone-cards th,
+    table.manual-sheet-table th {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .manual-sheet-scroll,
+    .sheet-scroll,
+    .table-scroll,
+    .data-table-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Keep every table's labels and values off the left and right edges. */
+    body .manual-sheet-header,
+    body .manual-sheet-footer,
+    body .manual-sheet-summary {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+        box-sizing: border-box;
+    }
+
+    body table tbody tr,
+    body table tfoot tr,
+    body table thead tr,
+    body table.kreezby-phone-cards tr,
+    body table.kreezby-phone-cards tr.kreezby-phone-span,
+    body table.manual-sheet-table tr,
+    body .po-table-scroll-wrap tr,
+    body .recv-table-scroll-wrap tr {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        box-sizing: border-box;
+    }
+
+    body table td,
+    body table th,
+    body.po-admin-page table td,
+    body.po-admin-page table th,
+    body.po-admin-page table.manual-sheet-table td,
+    body.po-admin-page table.manual-sheet-table th,
+    body table.kreezby-phone-cards td,
+    body table.kreezby-phone-cards th,
+    body table.manual-sheet-table td,
+    body table.manual-sheet-table th,
+    body table.data-display-table td,
+    body table.data-display-table th,
+    body .po-table-scroll-wrap td,
+    body .po-table-scroll-wrap th,
+    body .recv-table-scroll-wrap td,
+    body .recv-table-scroll-wrap th {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box;
+    }
+
+    /* Back-order labels stay inside the pill, and the pill stays inside the outer border. */
+    body .po-tabbed-card > .po-order-tabs,
+    body .bo-tabbed-card > .bo-order-tabs,
+    body .panel-data-card > .po-order-tabs,
+    body .panel-data-card > .bo-order-tabs,
+    body .po-order-tabs,
+    body .bo-order-tabs,
+    body .po-order-tabs.expanding-tabs,
+    body .bo-order-tabs.expanding-tabs {
+        display: flex !important;
+        width: calc(100% - 20px) !important;
+        max-width: calc(100% - 20px) !important;
+        margin: 10px !important;
+        padding: 6px !important;
+        gap: 8px !important;
+        box-sizing: border-box !important;
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+    }
+
+    body .po-order-tabs .po-order-tab,
+    body .bo-order-tabs .bo-order-tab,
+    body .po-order-tabs .expanding-tab,
+    body .bo-order-tabs .expanding-tab {
+        flex: 1 1 0 !important;
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        max-width: calc(50% - 4px) !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        padding: 0 6px !important;
+        gap: 4px !important;
+        font-size: 10px !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    body .po-order-tabs .expanding-tab__label,
+    body .bo-order-tabs .expanding-tab__label,
+    body .po-order-tabs .expanding-tab.is-expanded .expanding-tab__label,
+    body .bo-order-tabs .expanding-tab.is-expanded .expanding-tab__label {
+        display: inline !important;
+        max-width: none !important;
+        opacity: 1 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        font-size: 10px !important;
+        line-height: 1 !important;
+        text-overflow: clip;
+    }
+
+    body .card-body-padded,
+    body .po-table-scroll-wrap,
+    body .recv-table-scroll-wrap,
+    body .manual-sheet-scroll {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        box-sizing: border-box;
+    }
+
+    body table.kreezby-phone-cards tbody tr,
+    body table.manual-sheet-table tbody tr,
+    body table.manual-sheet-table tfoot tr {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    body .auth-shell__header {
+        justify-content: center !important;
+    }
+
+    body .auth-shell__brand {
+        margin: 0 auto !important;
+    }
+
+    body .auth-shell__brand img {
+        display: block !important;
+        width: 128px !important;
+        height: 46px !important;
+        max-width: 128px !important;
+        max-height: 46px !important;
+        object-fit: contain !important;
+    }
+
+    /* Sales list Retailer / Customer switch sits in the middle, with the gold pill inset from the cream border. */
+    body .sales-view-switch {
+        width: min(280px, calc(100% - 8px)) !important;
+        margin: 0 auto 16px !important;
+        padding: 6px !important;
+    }
+
+    body .sales-view-thumb {
+        top: 6px !important;
+        left: 6px !important;
+        width: calc(50% - 6px) !important;
+        height: calc(100% - 12px) !important;
+    }
+
+    body .sales-view-option {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 8px 10px !important;
+    }
+
+    /* Insights options are icons on a phone so the three choices stay inside the bar. */
+    body #ai-filter-pills.po-order-tabs,
+    body #ai-filter-pills.ai-filter-pills,
+    body.po-admin-page #sales-analysis-master > #ai-filter-pills.po-order-tabs {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        width: calc(100% - 20px) !important;
+        max-width: calc(100% - 20px) !important;
+        margin: 10px !important;
+        padding: 6px !important;
+        gap: 8px !important;
+        overflow: hidden !important;
+        border-radius: 16px !important;
+        background: #fff8ea !important;
+        box-sizing: border-box !important;
+    }
+
+    body #ai-filter-pills .po-order-tab,
+    body #ai-filter-pills .expanding-tab,
+    body #ai-filter-pills .pill,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .pill,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .po-order-tab {
+        flex: 1 1 0 !important;
+        flex-shrink: 1 !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        font-size: 0 !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        border-color: transparent !important;
+        background: transparent !important;
+        color: #5d4037 !important;
+        overflow: hidden !important;
+    }
+
+    body #ai-filter-pills .pill.active,
+    body #ai-filter-pills .po-order-tab.active,
+    body #ai-filter-pills .expanding-tab.active,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .pill.active,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .po-order-tab.active {
+        background: #ffca28 !important;
+        color: #1f1f1f !important;
+        border-color: transparent !important;
+    }
+
+    body #ai-filter-pills .expanding-tab__label,
+    body #ai-filter-pills .expanding-tab.is-expanded .expanding-tab__label,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .expanding-tab__label,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .expanding-tab.is-expanded .expanding-tab__label {
+        display: none !important;
+        max-width: 0 !important;
+        width: 0 !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        font-size: 0 !important;
+    }
+
+    body #ai-filter-pills .expanding-tab__icon,
+    body #ai-filter-pills .expanding-tab.is-expanded .expanding-tab__icon,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .expanding-tab__icon {
+        display: inline-flex !important;
+        width: 20px !important;
+        height: 20px !important;
+        opacity: 1 !important;
+    }
+
+    body #ai-filter-pills .expanding-tab__icon svg,
+    body.po-admin-page #sales-analysis-master #ai-filter-pills .expanding-tab__icon svg {
+        width: 20px !important;
+        height: 20px !important;
+    }
+}
+
+/* Desktop and phone: keep an inner border from sitting on the outer border. */
+.po-tabbed-card > .po-order-tabs,
+.bo-tabbed-card > .bo-order-tabs,
+.panel-data-card > .po-order-tabs,
+.panel-data-card > .bo-order-tabs {
+    margin: 12px 12px 0;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+}
+
+.card-body-padded:has(> .po-table-scroll-wrap),
+.card-body-padded:has(table),
+.manual-sheet-scroll {
+    box-sizing: border-box;
+}

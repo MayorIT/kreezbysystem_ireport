@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/shared/kreezby-turbo-nav.css?v=20261010short3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreezby Bakeshop - Back Order — Retailer</title>
+    <link rel="stylesheet" href="../css/pages/retailer/bo-portal.css?v=20261008edit">
+
+    <link rel="stylesheet" href="../css/pages/retailer/retailer-brand.css?v=20261010flash">
+<style id="kz-no-sidebar">aside.sidebar-panel,aside.dark-sidebar-panel,aside.kreezby-icon-sidebar,.hamburger-row{display:none!important}html body,html body.kreezby-docked{padding-left:0!important}.core-viewport-wrapper,.system-dashboard-wrapper{display:flex!important}.workspace-canvas,.workspace-view-canvas,.kreezby-turbo-main{margin-left:0!important;width:auto!important;max-width:none!important}html body.kreezby-docked.kreezby-docked.kreezby-nav-open.kreezby-nav-open .core-viewport-wrapper,html body.kreezby-docked.kreezby-docked.kreezby-nav-open.kreezby-nav-open .system-dashboard-wrapper,html body.kreezby-docked.kreezby-docked .core-viewport-wrapper,html body.kreezby-docked.kreezby-docked .system-dashboard-wrapper{padding-left:0!important}</style>
+</head>
+<body data-kreezby-portal="retailer-order-error">
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+
+
+
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img class="brand-kreezby-logo" src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <div class="user-dropdown">
+            <button class="user-dropdown-pill" type="button" id="user-dropdown-trigger">Retailer ▾</button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                <a href="report_issue-portal.html" class="dropdown-item">Report Issue</a>
+                <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="system-dashboard-wrapper">
+
+    <turbo-frame id="kreezby-main-content" class="kreezby-turbo-main">
+        <main class="workspace-canvas">
+        <h2 class="page-title">Back Order</h2>
+        <p class="page-subtitle">Summary of Pull Out (P.O) and Replace (R) on your deliveries</p>
+        <div class="retailer-module-host">
+            <div class="panel-data-card">
+                <div class="panel-card-title-bar">
+                    <h3>Pull Out &amp; Replace Summary</h3>
+                </div>
+                <div class="card-body-padded">
+                    <div data-order-error="retailer"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+        </turbo-frame>
+</div>
+
+</div>
+<script src="../js/sidebar-toggle.js?v=20260927row"></script>
+<script src="../js/order-error-summary.js?v=20261115scroll"></script>
+<script src="../js/retailer-nav.js?v=20261025menu"></script>
+<script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+<!-- kreezby-bo-portal-patched-v1 -->
+    <script src="../js/nav-avatar.js?v=20261030av"></script>
+</body>
+</html>

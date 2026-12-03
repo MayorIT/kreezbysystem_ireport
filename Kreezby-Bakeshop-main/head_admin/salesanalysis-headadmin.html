@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <link rel="stylesheet" href="../css/shared/kreezby-turbo-nav.css">
+    <title>Kreezby Bakeshop - Insights (Head Admin)</title>
+    <link rel="stylesheet" href="../css/pages/admin/aiforecast_salesanalysis-admin.css">
+    <link rel="stylesheet" href="../css/shared/expandable-nav-tabs.css">
+    <link rel="stylesheet" href="../css/shared/order-tabbed-layout.css">
+    <link rel="stylesheet" href="../css/shared/kreezby-welcome-home.css">
+    <link rel="stylesheet" id="po-theme-sheet" href="../css/pages/admin/po-theme.css?v=20261015micenter">
+
+</head>
+<body class="po-admin-page" data-kreezby-portal="admin-analysis">
+
+    <header class="top-navbar-node">
+        <div class="brand-logo-panel"><img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+        <div class="top-nav-links-right">            <div class="user-dropdown">
+                <button type="button" class="user-dropdown-pill" id="user-dropdown-trigger">
+                    <span style="background:#fff; width:18px; height:18px; border-radius:50%; display:inline-block;"></span>
+                    Admin ▾
+                </button>
+                <div class="user-dropdown-menu" id="user-dropdown-menu">
+                                        <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="core-viewport-wrapper">
+        <aside class="dark-sidebar-panel" aria-label="Head Admin navigation"></aside>
+
+        <turbo-frame id="kreezby-main-content" class="kreezby-turbo-main">
+        <main class="workspace-view-canvas">
+            
+            <div id="sales-analysis-master" class="panel-data-card po-tabbed-card">
+                <div class="po-order-tabs ai-filter-pills" id="ai-filter-pills" role="tablist">
+                    <a class="pill po-order-tab active" href="salesanalysis-headadmin.html" data-key="sales-analysis" role="tab">Sales Analysis</a>
+                    <a class="pill po-order-tab" href="salesanalysis-headadmin.html?tab=management-insight" data-key="management-insight" role="tab">Management Insight</a>
+                    <a class="pill po-order-tab" href="salesanalysis-headadmin.html?tab=product-recommendation" data-key="product-recommendation" role="tab">Production Recommendation</a>
+                    <a class="pill po-order-tab" href="salesanalysis-headadmin.html?tab=retailer-insight" data-key="retailer-insight" role="tab">Retailer Insights</a>
+                </div>
+                <div class="insights-panel is-active" data-insights-panel="sales-analysis">
+                <div class="po-list-toolbar">
+                    <div class="po-list-toolbar-title">
+                        <h3>Sales Analysis</h3>
+                        <span class="po-list-count" id="sales-analysis-count"></span>
+                    </div>
+                    <div class="po-list-toolbar-tools">
+                        <label class="po-page-size">Show
+                            <select id="entries-limiter" class="insights-show">
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+                        </label>
+                        <div class="search-field-wrap">
+                            <input type="text" id="sales-analysis-search" class="insights-search" placeholder="Filter flavor text...">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-padded po-list-body">
+                    <div class="po-table-scroll-wrap">
+                        <table class="data-display-table" id="sales-analysis-table">
+                            <colgroup>
+                                <col class="sa-col-num">
+                                <col class="sa-col-flavor">
+                                <col class="sa-col-stock">
+                                <col class="sa-col-sales">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Flavor</th>
+                                    <th>In Stock Qty</th>
+                                    <th>Sales Volume</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-stock="0" data-sales="0">
+                                    <td class="po-col-num">1</td>
+                                    <td class="sa-flavor"><strong>Choco Butternut</strong></td>
+                                    <td class="sa-num">0</td>
+                                    <td class="sa-num">0</td>
+                                </tr>
+                                <tr data-stock="0" data-sales="0">
+                                    <td class="po-col-num">2</td>
+                                    <td class="sa-flavor"><strong>Chocolate Crinkles</strong></td>
+                                    <td class="sa-num">0</td>
+                                    <td class="sa-num">0</td>
+                                </tr>
+                                <tr data-stock="0" data-sales="0">
+                                    <td class="po-col-num">3</td>
+                                    <td class="sa-flavor"><strong>Choco-Almond</strong></td>
+                                    <td class="sa-num">0</td>
+                                    <td class="sa-num">0</td>
+                                </tr>
+                                <tr data-stock="0" data-sales="0">
+                                    <td class="po-col-num">4</td>
+                                    <td class="sa-flavor"><strong>Ube Crinkles</strong></td>
+                                    <td class="sa-num">0</td>
+                                    <td class="sa-num">0</td>
+                                </tr>
+                                <tr data-stock="0" data-sales="0">
+                                    <td class="po-col-num">5</td>
+                                    <td class="sa-flavor"><strong>Lemon Crinkles</strong></td>
+                                    <td class="sa-num">0</td>
+                                    <td class="sa-num">0</td>
+                                </tr>
+                                <tr data-stock="0" data-sales="0">
+                                    <td class="po-col-num">6</td>
+                                    <td class="sa-flavor"><strong>Mango Crinkles</strong></td>
+                                    <td class="sa-num">0</td>
+                                    <td class="sa-num">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="datatable-footer-line" id="sales-analysis-footer">
+                        <span>Total Aggregated Inventory / Sales</span>
+                        <span id="sales-analysis-totals">Loading…</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="insights-panel" data-insights-panel="management-insight" hidden>
+                    <div class="po-list-toolbar">
+                        <div class="po-list-toolbar-title">
+                            <h3>Management Insight</h3>
+                            <span class="po-list-count insights-count"></span>
+                        </div>
+                        <div class="po-list-toolbar-tools">
+                            <label class="po-page-size">Show
+                                <select class="insights-show">
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                </select>
+                            </label>
+                            <div class="search-field-wrap">
+                                <input type="text" class="insights-search" placeholder="Filter flavor text...">
+                            </div>
+                            <button type="button" class="btn-call-to-action" id="management-insight-refresh">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="card-body-padded po-list-body">
+                        <div class="po-table-scroll-wrap">
+                            <table class="data-display-table insights-table" id="management-insight-table">
+                                <colgroup>
+                                    <col class="mi-col-flavor"><col class="mi-col-stock"><col class="mi-col-rec"><col class="mi-col-sales">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>Flavor</th><th>Stock</th><th>Recommended stock</th><th>Recent sales</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="sa-flavor" data-label="Flavor"><strong>Almond Crinkles</strong></td><td class="sa-num" data-label="Stock">0</td><td class="sa-num" data-label="Recommended stock">200</td><td class="sa-num" data-label="Recent sales">0</td></tr>
+                                    <tr><td class="sa-flavor" data-label="Flavor"><strong>Butternut Crinkles</strong></td><td class="sa-num" data-label="Stock">0</td><td class="sa-num" data-label="Recommended stock">200</td><td class="sa-num" data-label="Recent sales">0</td></tr>
+                                    <tr><td class="sa-flavor" data-label="Flavor"><strong>Chocolate Crinkles</strong></td><td class="sa-num" data-label="Stock">0</td><td class="sa-num" data-label="Recommended stock">400</td><td class="sa-num" data-label="Recent sales">0</td></tr>
+                                    <tr><td class="sa-flavor" data-label="Flavor"><strong>Lemon Crinkles</strong></td><td class="sa-num" data-label="Stock">0</td><td class="sa-num" data-label="Recommended stock">200</td><td class="sa-num" data-label="Recent sales">0</td></tr>
+                                    <tr><td class="sa-flavor" data-label="Flavor"><strong>Mango Crinkles</strong></td><td class="sa-num" data-label="Stock">0</td><td class="sa-num" data-label="Recommended stock">200</td><td class="sa-num" data-label="Recent sales">0</td></tr>
+                                    <tr><td class="sa-flavor" data-label="Flavor"><strong>Ube Crinkles</strong></td><td class="sa-num" data-label="Stock">0</td><td class="sa-num" data-label="Recommended stock">150</td><td class="sa-num" data-label="Recent sales">0</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="datatable-footer-line">
+                            <span>Owner note</span>
+                            <span class="insights-totals" id="management-insight-body">No stock or sales recorded yet.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-panel" data-insights-panel="product-recommendation" hidden>
+                    <div class="po-list-toolbar">
+                        <div class="po-list-toolbar-title">
+                            <h3>Production Recommendation</h3>
+                        </div>
+                        <div class="po-list-toolbar-tools">
+                            <button type="button" class="btn-call-to-action" id="product-recommendation-refresh">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="card-body-padded po-list-body">
+                        <div class="po-table-scroll-wrap">
+                            <section class="management-insight" id="product-recommendation" aria-live="polite">
+                                <div class="management-insight__head">
+                                    <div>
+                                        <p class="management-insight__kicker">What To Bake</p>
+                                        <h3>Production Recommendation</h3>
+                                        <p class="product-recommendation-note">Based on available finished products, and pending orders.</p>
+                                    </div>
+                                </div>
+                                <div id="product-recommendation-table"></div>
+                                <p class="management-insight__body" id="product-recommendation-body">Checking available finished products and pending orders…</p>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="insights-panel" data-insights-panel="retailer-insight" hidden>
+                    <div class="po-list-toolbar">
+                        <div class="po-list-toolbar-title">
+                            <h3>Retailer Insights</h3>
+                            <span class="po-list-count">Which area and shop sells out fast or slow, and why stock was pulled out or expired</span>
+                        </div>
+                    </div>
+                    <div class="card-body-padded po-list-body">
+                        <div data-retailer-insights></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+        <script>
+        (function () {
+            document.body.classList.add('po-admin-page');
+            var theme = document.getElementById('po-theme-sheet');
+            if (!theme) {
+                theme = document.createElement('link');
+                theme.id = 'po-theme-sheet';
+                theme.rel = 'stylesheet';
+                theme.setAttribute('data-po-owned', '1');
+                document.head.appendChild(theme);
+            }
+            theme.disabled = false;
+            if (theme.href.indexOf('20261014mi') < 0) theme.href = '../css/pages/admin/po-theme.css?v=20261015micenter';
+            if (window.KreezbyAiForecastPills && window.KreezbyAiForecastPills.boot) {
+                try { window.KreezbyAiForecastPills.boot(); } catch (e) {}
+            }
+        })();
+        </script>
+</turbo-frame>
+</div>
+    <script src="../js/kreezby-data-dictionary.js?v=20261027stock1"></script>
+    <script src="../js/sales-analysis-live.js?v=20261027live"></script>
+    <script src="../js/aiforecast-pills.js?v=20261027live"></script>
+    <script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+    <script src="../js/admin-sidebar.js?v=20261022menu4"></script>
+    <script src="../js/sidebar-toggle.js?v=20261010dash"></script>
+    <script src="../js/management-insight.js?v=20261120three"></script>
+    <script src="../js/product-recommendation.js?v=20261120three"></script>
+    <script src="../js/retailer-insights.js?v=20261120simple"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+        <meta name="view-transition" content="same-origin">
+    <link rel="stylesheet" href="../css/shared/kreezby-turbo-nav.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - Staff</title>
+    <link rel="stylesheet" href="../css/pages/staff/report_issue-staff.css">
+
+    <link rel="stylesheet" href="../css/shared/expandable-nav-tabs.css">
+    <link rel="stylesheet" href="../css/shared/portal-shell-layout.css">
+    <link rel="stylesheet" href="../css/shared/admin-icon-sidebar.css?v=20260927active">
+</head>
+<body>
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <div class="user-dropdown">
+            <button type="button" class="user-dropdown-pill" id="user-dropdown-trigger">Staff ▾</button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                <a href="report_issue-staff.html" class="dropdown-item">Report Issue</a>
+                <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="page-shell">
+    <div class="report-panel">
+        <div class="report-header">
+            <h1>Report an Issue</h1>
+            <p>Submit tickets for inventory, order processing, or store operations issues.</p>
+        </div>
+        <div class="report-body">
+            <form class="report-form" data-own-name onsubmit="submitIssue(event, 'Staff');">
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label for="staff-name">Full Name</label>
+                        <input id="staff-name" name="fullName" type="text" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="staff-email">Email Address</label>
+                        <input id="staff-email" name="email" type="email" placeholder="you@kreezby.com" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="staff-role">Staff Role</label>
+                        <select id="staff-role" name="staffRole" required>
+                            <option>Frontline Staff</option>
+                            <option>Inventory Team</option>
+                            <option>Receiving Team</option>
+                            <option>Sales Support</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row full-width">
+                        <label for="staff-issue-type">Issue Type</label>
+                        <select id="staff-issue-type" name="issueType" required>
+                            <option value="">Select issue type</option>
+                            <option>Stock / Inventory</option>
+                            <option>Receiving / PO</option>
+                            <option>Order Fulfillment</option>
+                            <option>System Access</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row full-width">
+                        <label for="staff-description">Issue Description</label>
+                        <textarea id="staff-description" name="description" placeholder="Describe the issue and impact." required></textarea>
+                    </div>
+                    <div class="form-row full-width">
+                        <label for="staff-steps">Steps to Reproduce / Notes</label>
+                        <textarea id="staff-steps" name="steps" placeholder="Explain what you were doing when the issue occurred." required></textarea>
+                    </div>
+                    <div class="form-row full-width">
+                        <label for="staff-attachment">Attach Screenshot / File (optional)</label>
+                        <input id="staff-attachment" name="attachment" type="file">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Submit Report</button>
+                    <a href="staff.html" class="btn-secondary">Return to Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="../js/kreezby-issue-reports.js?v=20260924c"></script>
+<script>
+function submitIssue(event, role) {
+    event.preventDefault();
+    var form = event.target;
+    var file = form.attachment && form.attachment.files && form.attachment.files[0];
+    if (window.KreezbyIssueReports) {
+        KreezbyIssueReports.add({
+            role: role,
+            submittedBy: (form.fullName && form.fullName.value.trim()) || '',
+            ownName: true,
+            contact: (form.email && form.email.value) || '',
+            issueType: (form.issueType && form.issueType.value) || 'Other',
+            reference: '',
+            description: (form.description && form.description.value) || '',
+            notes: (form.steps && form.steps.value) || '',
+            attachmentName: file ? file.name : '',
+            status: 'New'
+        });
+    }
+    window.location.href = 'staff.html';
+}
+</script>
+<script src="../js/staff-permissions.js?v=20261022menu4"></script>
+<script src="../js/sidebar-toggle.js?v=20261005one"></script>
+    <script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+    <script src="../js/staff-sidebar.js?v=20261022menu4"></script>
+</body>
+</html>

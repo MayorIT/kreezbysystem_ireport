@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Incident Desk | Kreezby IT</title>
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+    <link rel="stylesheet" href="../css/pages/it_kreezby/it-incident-portal.css">
+    <script src="../js/kreezby-db-sync.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="../auth/start.html" aria-label="Kreezby home">
+                <span class="brand-mark" aria-hidden="true">K</span>
+                <span class="brand-copy"><strong>KREEZBY</strong><small>IT SERVICE DESK</small></span>
+            </a>
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav class="side-nav">
+                <a class="side-link is-active" href="#overview" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">◫</span> Overview
+                </a>
+                <a class="side-link" href="#incident-list">
+                    <span class="nav-icon" aria-hidden="true">▤</span> Incident reports
+                    <span class="nav-count" id="nav-open-count">0</span>
+                </a>
+                <button class="side-link" type="button" id="create-report-side">
+                    <span class="nav-icon" aria-hidden="true">＋</span> New incident
+                </button>
+            </nav>
+            <div class="sidebar-label sidebar-label-lower">RESPONSE GUIDE</div>
+            <div class="response-guide">
+                <span class="guide-icon" aria-hidden="true">✦</span>
+                <strong>Respond with care</strong>
+                <p>Record the facts, protect evidence, and keep affected people informed.</p>
+            </div>
+            <div class="sidebar-bottom">
+                <span class="online-dot" aria-hidden="true"></span>
+                <span>Incident desk online</span>
+            </div>
+        </aside>
+
+        <main class="main-content" id="overview">
+            <header class="topbar">
+                <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Incident desk</strong></div>
+                <div class="topbar-actions">
+                    <span class="today-label" id="today-label"></span>
+                    <span class="avatar" id="user-avatar" aria-hidden="true">IT</span>
+                    <span class="user-name" id="user-name">IT Support</span>
+                    <button class="logout-button" id="logout-button" type="button">Sign out</button>
+                </div>
+            </header>
+
+            <section class="page-content">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-dot"></span> IT OPERATIONS <span class="eyebrow-divider">/</span> INCIDENT MANAGEMENT</div>
+                        <h1>Incident command center</h1>
+                        <p>Track reports, coordinate a response, and document what happened.</p>
+                    </div>
+                    <button class="primary-button" id="create-report" type="button">
+                        <span aria-hidden="true">＋</span> Report an incident
+                    </button>
+                </div>
+
+                <section class="stat-grid" aria-label="Incident summary">
+                    <button class="stat-card stat-card-open" type="button" data-stat-filter="New">
+                        <span class="stat-icon icon-open" aria-hidden="true">◷</span>
+                        <span class="stat-copy"><span>New reports</span><strong id="stat-new">0</strong><small>Awaiting triage</small></span>
+                        <span class="stat-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="stat-card" type="button" data-stat-filter="In Progress">
+                        <span class="stat-icon icon-progress" aria-hidden="true">◉</span>
+                        <span class="stat-copy"><span>In progress</span><strong id="stat-progress">0</strong><small>Being investigated</small></span>
+                        <span class="stat-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="stat-card" type="button" data-stat-filter="Critical">
+                        <span class="stat-icon icon-critical" aria-hidden="true">!</span>
+                        <span class="stat-copy"><span>Critical priority</span><strong id="stat-critical">0</strong><small>Open, high impact</small></span>
+                        <span class="stat-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="stat-card" type="button" data-stat-filter="Resolved">
+                        <span class="stat-icon icon-resolved" aria-hidden="true">✓</span>
+                        <span class="stat-copy"><span>Resolved</span><strong id="stat-resolved">0</strong><small>Closed reports</small></span>
+                        <span class="stat-arrow" aria-hidden="true">↗</span>
+                    </button>
+                </section>
+
+                <div class="response-banner">
+                    <span class="banner-mark" aria-hidden="true">i</span>
+                    <p><strong>Incident response, made clear.</strong> Capture the impact, response actions, and recovery notes in one report.</p>
+                    <a href="#incident-list">Review reports <span aria-hidden="true">→</span></a>
+                </div>
+
+                <section class="workspace-grid" id="incident-list">
+                    <div class="incident-card">
+                        <div class="card-heading">
+                            <div>
+                                <span class="section-kicker">LIVE QUEUE</span>
+                                <h2>Incident reports <span class="record-count" id="record-count">0</span></h2>
+                            </div>
+                            <label class="search-box">
+                                <span aria-hidden="true">⌕</span>
+                                <input id="incident-search" type="search" placeholder="Search reports" aria-label="Search incident reports">
+                            </label>
+                        </div>
+                        <div class="filter-row" role="group" aria-label="Filter reports">
+                            <button class="filter-chip is-active" type="button" data-status-filter="">All reports <span id="filter-all-count">0</span></button>
+                            <button class="filter-chip" type="button" data-status-filter="New">New</button>
+                            <button class="filter-chip" type="button" data-status-filter="In Progress">In progress</button>
+                            <button class="filter-chip" type="button" data-status-filter="Resolved">Resolved</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="incident-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Incident</th>
+                                        <th scope="col">Priority</th>
+                                        <th scope="col">Reported by</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Reported</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incident-tbody"></tbody>
+                            </table>
+                            <div class="empty-state" id="incident-empty">
+                                <span class="empty-icon" aria-hidden="true">▤</span>
+                                <strong>No incident reports yet</strong>
+                                <p>New reports from your team will appear here. You can also create a report to document an incident.</p>
+                                <button class="text-button" type="button" id="empty-create-report">＋ Create the first report</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="detail-card" aria-label="Selected incident details" id="incident-detail">
+                        <div class="detail-empty">
+                            <span class="detail-empty-icon" aria-hidden="true">↖</span>
+                            <strong>Select an incident</strong>
+                            <p>Choose a report from the queue to review its details and update its status.</p>
+                        </div>
+                    </aside>
+                </section>
+                <footer class="page-footer"><span>Kreezby IT Service Desk</span><span>Incident reports are shared with the existing support inbox.</span></footer>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="dialog-title">
+        <form class="report-form" id="incident-form">
+            <div class="dialog-heading">
+                <div><span class="section-kicker">INCIDENT DOCUMENTATION</span><h2 id="dialog-title">Report an incident</h2><p>Capture the details your response team needs.</p></div>
+                <button class="dialog-close" type="button" id="close-dialog" aria-label="Close report form">×</button>
+            </div>
+            <input id="incident-id" name="id" type="hidden">
+            <div class="form-section-title"><span>01</span> Incident overview</div>
+            <div class="form-grid">
+                <label class="form-field form-field-wide">Incident title <span class="required-mark">*</span>
+                    <input name="incidentTitle" type="text" maxlength="120" placeholder="e.g. Sales system unavailable at main branch" required>
+                </label>
+                <label class="form-field">Incident category <span class="required-mark">*</span>
+                    <select name="issueType" required>
+                        <option value="">Select category</option>
+                        <option>System Outage</option>
+                        <option>Network / Connectivity</option>
+                        <option>Security Incident</option>
+                        <option>Account / Access</option>
+                        <option>Hardware / Endpoint</option>
+                        <option>Data / Application</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label class="form-field">Severity <span class="required-mark">*</span>
+                    <select name="priority" required>
+                        <option value="">Select severity</option>
+                        <option>Critical</option>
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </label>
+                <label class="form-field">Date and time detected <span class="required-mark">*</span>
+                    <input name="detectedAt" type="datetime-local" required>
+                </label>
+                <label class="form-field">Affected system / location <span class="required-mark">*</span>
+                    <input name="affectedSystem" type="text" maxlength="120" placeholder="System, device, service, or branch" required>
+                </label>
+                <label class="form-field">Approx. users affected
+                    <input name="affectedUsers" type="number" min="0" max="1000000" placeholder="0">
+                </label>
+                <label class="form-field">How was it detected?
+                    <input name="detectionMethod" type="text" maxlength="120" placeholder="User report, monitoring alert, observation...">
+                </label>
+                <label class="form-field form-field-wide">Incident summary <span class="required-mark">*</span>
+                    <textarea name="description" rows="3" maxlength="2000" placeholder="What happened? Include the key facts and timeline." required></textarea>
+                </label>
+            </div>
+            <div class="form-section-title"><span>02</span> Impact and response</div>
+            <div class="form-grid">
+                <label class="form-field form-field-wide">Business / service impact <span class="required-mark">*</span>
+                    <textarea name="impact" rows="2" maxlength="1200" placeholder="Who or what was affected? Describe the operational impact." required></textarea>
+                </label>
+                <label class="form-field form-field-wide">Response and containment actions <span class="required-mark">*</span>
+                    <textarea name="responseActions" rows="3" maxlength="2000" placeholder="Document actions taken, in order. Include the person or team responsible where known." required></textarea>
+                </label>
+                <label class="form-field">Root cause (if known)
+                    <textarea name="rootCause" rows="2" maxlength="1200" placeholder="Confirmed or suspected cause"></textarea>
+                </label>
+                <label class="form-field">Recovery / resolution
+                    <textarea name="recoveryActions" rows="2" maxlength="1200" placeholder="Steps taken to restore service"></textarea>
+                </label>
+                <label class="form-field form-field-wide">Evidence or follow-up notes
+                    <textarea name="evidenceReference" rows="2" maxlength="1200" placeholder="Reference relevant logs, screenshots, or follow-up work. Do not include passwords or sensitive credentials."></textarea>
+                </label>
+                <label class="form-field form-field-wide">Lessons learned / prevention
+                    <textarea name="lessonsLearned" rows="2" maxlength="1200" placeholder="Preventive steps or improvements to consider"></textarea>
+                </label>
+            </div>
+            <p class="form-reporter" id="form-reporter"></p>
+            <div class="dialog-actions">
+                <button class="secondary-button" type="button" id="cancel-dialog">Cancel</button>
+                <button class="primary-button" type="submit" id="submit-report">Save incident report</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/kreezby-issue-reports.js"></script>
+    <script src="../js/it-incident-portal.js"></script>
+</body>
+</html>

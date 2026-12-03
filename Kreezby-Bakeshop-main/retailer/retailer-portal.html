@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/shared/kreezby-turbo-nav.css?v=20261024fill2">
+    <style id="admin-no-motion">
+        @view-transition { navigation: none; }
+        body.kreezby-admin-home,
+        body.kreezby-admin-home *,
+        body.kreezby-admin-home *::before,
+        body.kreezby-admin-home *::after {
+            animation: none !important;
+            animation-delay: 0s !important;
+            animation-duration: 0s !important;
+            transition: none !important;
+            transition-delay: 0s !important;
+            transition-duration: 0s !important;
+            scroll-behavior: auto !important;
+            will-change: auto !important;
+        }
+        body.kreezby-admin-home turbo-frame#kreezby-main-content,
+        body.kreezby-admin-home #kreezby-main-content,
+        body.kreezby-admin-home turbo-frame#kreezby-main-content.is-kreezby-leaving,
+        body.kreezby-admin-home #kreezby-main-content.is-kreezby-leaving,
+        body.kreezby-admin-home aside.sidebar-panel,
+        body.kreezby-admin-home aside.dark-sidebar-panel {
+            opacity: 1 !important;
+            view-transition-name: none !important;
+        }
+        body.kreezby-admin-home button:active,
+        body.kreezby-admin-home [role="button"]:active,
+        body.kreezby-admin-home .admin-home-menu-btn:hover,
+        body.kreezby-admin-home .admin-home-menu-btn:active,
+        body.kreezby-admin-home .kreezby-sidebar-nav-item:active {
+            transform: none !important;
+        }
+    </style>
+    <script>
+        (function () {
+            function onHome() {
+                var file = (location.pathname.split('/').pop() || '').toLowerCase().split('?')[0];
+                return file === 'retailer-portal.html' || file === '';
+            }
+            function stripViewTransition() {
+                if (!onHome()) return;
+                document.querySelectorAll('meta[name="view-transition"]').forEach(function (el) { el.remove(); });
+            }
+            stripViewTransition();
+            if (window.MutationObserver && document.documentElement) {
+                new MutationObserver(stripViewTransition).observe(document.documentElement, { childList: true, subtree: true });
+            }
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreezby Bakeshop - Retailer</title>
+    <link rel="stylesheet" href="../css/pages/retailer/retailer-portal.css">
+
+    <link rel="stylesheet" href="../css/pages/retailer/retailer-brand.css?v=20261010flash">
+    <link rel="stylesheet" href="../css/shared/portal-shell-layout.css">
+    <link rel="stylesheet" href="../css/shared/kreezby-welcome-home.css?v=20261020menu">
+    <link rel="stylesheet" href="../css/shared/kreezby-docked-sidebar.css?v=20261021dock">
+    <link rel="stylesheet" href="../css/shared/admin-ops-dashboard.css?v=20261021polish">
+    <link rel="stylesheet" href="../css/shared/retailer-ops-dashboard.css?v=20261025oe">
+<style id="kz-no-sidebar">aside.sidebar-panel,aside.dark-sidebar-panel,aside.kreezby-icon-sidebar,.hamburger-row{display:none!important}html body,html body.kreezby-docked{padding-left:0!important}.core-viewport-wrapper,.system-dashboard-wrapper{display:flex!important}.workspace-canvas,.workspace-view-canvas,.kreezby-turbo-main{margin-left:0!important;width:auto!important;max-width:none!important}html body.kreezby-docked.kreezby-docked.kreezby-nav-open.kreezby-nav-open .core-viewport-wrapper,html body.kreezby-docked.kreezby-docked.kreezby-nav-open.kreezby-nav-open .system-dashboard-wrapper,html body.kreezby-docked.kreezby-docked .core-viewport-wrapper,html body.kreezby-docked.kreezby-docked .system-dashboard-wrapper{padding-left:0!important}</style>
+</head>
+<body class="kreezby-admin-home kreezby-retailer-home kreezby-ops-dashboard">
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');if(window.innerWidth>900){document.body.classList.add('kreezby-docked');if(localStorage.getItem('kreezbyDockedSidebar')!=='0')document.body.classList.add('kreezby-nav-open');}}catch(e){}</script>
+
+
+
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img class="brand-kreezby-logo" src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <button type="button" class="notification-pill" aria-label="Notifications">🔔</button>
+        <div class="user-dropdown">
+            <button class="user-dropdown-pill" type="button" id="user-dropdown-trigger">Retailer ▾</button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                <a href="report_issue-portal.html" class="dropdown-item">Report Issue</a>
+                <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="core-viewport-wrapper">
+
+    <turbo-frame id="kreezby-main-content" class="kreezby-turbo-main">
+        <main class="workspace-view-canvas">
+            <div id="admin-dashboard-root" class="ops-dash" data-retailer-dash data-role="Retailer">
+                <div class="ops-title-row">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p class="ops-welcome" data-welcome>Welcome back. Here is the overview of your store.</p>
+                    </div>
+                    <div class="ops-range-wrap">
+                        <button type="button" class="ops-range-btn" data-range-btn>
+                            <span aria-hidden="true">📅</span>
+                            <span data-range-label>Select dates</span>
+                        </button>
+                        <div class="ops-range-pop" data-range-pop hidden>
+                            <label>From<input type="date" data-from></label>
+                            <label>To<input type="date" data-to></label>
+                            <button type="button" data-apply-range>Apply</button>
+                        </div>
+                    </div>
+                </div>
+                <section class="ops-kpis" aria-label="Summary">
+                    <article class="ops-card ops-kpi">
+                        <span class="ops-kpi-icon sales" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg></span>
+                        <span class="ops-kpi-label">Total Sales</span>
+                        <strong class="ops-kpi-value" data-kpi="sales">₱0.00</strong>
+                        <span class="ops-trend flat" data-trend="sales">vs last month</span>
+                    </article>
+                    <article class="ops-card ops-kpi">
+                        <span class="ops-kpi-icon deliveries" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 13.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+                        <span class="ops-kpi-label">Deliveries</span>
+                        <strong class="ops-kpi-value" data-kpi="deliveries">0</strong>
+                        <span class="ops-trend flat" data-trend="deliveries">vs last month</span>
+                    </article>
+                    <article class="ops-card ops-kpi">
+                        <span class="ops-kpi-icon owed" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+                        <span class="ops-kpi-label">Pulled Out (P.O)</span>
+                        <strong class="ops-kpi-value" data-kpi="po">0 pcs</strong>
+                        <span class="ops-trend flat" data-trend="po">Replaced (R): 0 pcs</span>
+                    </article>
+                    <article class="ops-card ops-kpi">
+                        <span class="ops-kpi-icon open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+                        <span class="ops-kpi-label">Next Delivery</span>
+                        <strong class="ops-kpi-value" data-kpi="next">—</strong>
+                        <span class="ops-trend flat" data-trend="next">2 weeks after your last delivery</span>
+                    </article>
+                </section>
+                <section class="rdash-pair">
+                    <article class="ops-card">
+                        <div class="ops-card-head">
+                            <h2>Sales List Summary</h2>
+                            <a class="rdash-view-all" href="saleslist-portal.html">View all</a>
+                        </div>
+                        <div class="ops-table-wrap">
+                            <table class="ops-table">
+                                <thead><tr><th>Delivery Date</th><th>Cons</th><th>COD</th><th>Staff</th><th>Check</th><th class="rdash-num">Collected</th></tr></thead>
+                                <tbody data-recent-sales></tbody>
+                            </table>
+                        </div>
+                    </article>
+                    <article class="ops-card">
+                        <div class="ops-card-head">
+                            <h2>Back Order</h2>
+                            <a class="rdash-view-all" href="bo-portal.html">View all</a>
+                        </div>
+                        <div class="ops-table-wrap">
+                            <table class="ops-table">
+                                <thead><tr><th>Delivery Date</th><th class="rdash-num">Pulled Out (P.O)</th><th class="rdash-num">Replaced (R)</th></tr></thead>
+                                <tbody data-order-errors></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </main>
+        </turbo-frame>
+
+    <script src="../js/kreezby-seed-portal-data.js?v=20261005rnote"></script>
+    <script src="../js/sidebar-toggle.js?v=20261021dock"></script>
+    <script src="../js/retailer-nav.js?v=20261025menu"></script>
+    <script src="../js/retailer-ops-dashboard.js?v=20261025oe"></script>
+    <script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+        <script src="../js/nav-avatar.js?v=20261030av"></script>
+</body>
+</html>

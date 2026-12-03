@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreezby Crinkles - Browse Our Selection</title>
+    <meta name="description" content="Browse Kreezby Chocolate Crinkles and other treats from Kreezby Bakeshop, available for delivery or pick-up.">
+    <link rel="stylesheet" href="../css/pages/customer/customer_guest.css">
+    <link rel="stylesheet" href="../css/shared/kreezby-mobile.css?v=20261020icon2">
+    <link rel="stylesheet" href="../css/shared/customer-phone-shop.css?v=20261020nav">
+    <link rel="stylesheet" href="../css/shared/testimonial.css">
+    <link rel="stylesheet" href="../css/shared/product-flavor-card.css">
+    <link rel="stylesheet" href="../css/pages/customer/coverflow-home.css?v=20261020fit2">
+</head>
+<body>
+
+    <a class="skip-link" href="menu-guest.html">Skip to catalog</a>
+
+    <header class="site-header">
+        <a href="../auth/start.html" class="logo-area">
+            <img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo">
+        </a>
+    </header>
+
+    <div class="main-layout">
+        <main class="content-workspace" id="guest-main">
+            <section class="guest-hero" aria-labelledby="guest-hero-title">
+                <div class="guest-hero__copy">
+                    <p class="guest-hero__eyebrow">Guest preview</p>
+                    <h1 class="guest-hero__title" id="guest-hero-title">Browse our fresh crinkles</h1>
+                    <p class="guest-hero__text">Look through every flavor in the collection. Log in or create an account when you are ready to place an order.</p>
+                </div>
+                <div class="guest-hero__actions">
+                    <a href="../auth/log_in.html" class="banner-btn banner-btn-secondary">Log In</a>
+                    <a href="../auth/log_in.html?tab=signup" class="banner-btn banner-btn-primary">Create Account</a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <section id="coverflow-home" class="coverflow-home" data-menu="menu-guest.html" aria-label="Featured Kreezby flavors"></section>
+
+    <script src="../js/customer-shop-cards.js?v=20261022fix"></script>
+    <script src="../js/customer-stock.js?v=20261025asst"></script>
+    <script src="../js/coverflow-home.js?v=20261020fit"></script>
+    <script>
+        const productFlavorsCatalog = [
+            { id: "flavor-choc", name: "Chocolate Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/crinkle-chocolate.jpg" },
+            { id: "flavor-almond", name: "Choco-Almond Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/choco-almond-crinkles.jpg" },
+            { id: "flavor-cashew", name: "Choco-Cashew Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/choco-cashew-crinkles.jpg" },
+            { id: "flavor-straw", name: "Strawberry Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/strawberry-crinkles.jpg" },
+            { id: "flavor-velvet", name: "Red Velvet Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/red-velvet-crinkles.jpg" },
+            { id: "flavor-lemon", name: "Lemon Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/lemon-crinkles.jpg" },
+            { id: "flavor-melon", name: "Melon Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/melon-crinkles.jpg" },
+            { id: "flavor-pandan", name: "Pandan Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/pandan-crinkles.jpg" },
+            { id: "flavor-ube", name: "Ube Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/ube-crinkles.jpg" },
+            { id: "flavor-assorted", name: "Assorted Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/assorted-crinkles.jpg" },
+            { id: "flavor-mango", name: "Mango Crinkles", variant: "Pouch (10 Pcs)", cost: 165, img: "flavors/mango-crinkles.jpg" },
+            { id: "flavor-butternut", name: "Choco Butternut Crinkles", variant: "Pouch (10 Pcs)", cost: 200, img: "flavors/crinkle-choco-butternut.jpg" }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.KreezbyCoverflow) {
+                window.KreezbyCoverflow.mount(document.getElementById('coverflow-home'));
+            }
+            KreezbyFlavorCards.render(productFlavorsCatalog, 'shop-menu-container', { guest: true });
+        });
+    </script>
+    <script src="../js/customer-phone-shop.js?v=20261019fn"></script>
+</body>
+</html>

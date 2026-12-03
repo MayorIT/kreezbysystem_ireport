@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/shared/kreezby-turbo-nav.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreezby Bakeshop - Report Issue — Retailer</title>
+    <link rel="stylesheet" href="../css/pages/retailer/retailer-portal.css">
+    <link rel="stylesheet" href="../css/pages/retailer/retailer-brand.css?v=20261010palette">
+    <link rel="stylesheet" href="../css/pages/admin/report_issue-admin.css">
+    <link rel="stylesheet" href="../css/shared/retailer-module-heading.css?v=20260930title">
+    <link rel="stylesheet" href="../css/pages/retailer/report-issue-layout.css?v=20261010issue">
+<style id="kz-no-sidebar">aside.sidebar-panel,aside.dark-sidebar-panel,aside.kreezby-icon-sidebar,.hamburger-row{display:none!important}html body,html body.kreezby-docked{padding-left:0!important}.core-viewport-wrapper,.system-dashboard-wrapper{display:flex!important}.workspace-canvas,.workspace-view-canvas,.kreezby-turbo-main{margin-left:0!important;width:auto!important;max-width:none!important}html body.kreezby-docked.kreezby-docked.kreezby-nav-open.kreezby-nav-open .core-viewport-wrapper,html body.kreezby-docked.kreezby-docked.kreezby-nav-open.kreezby-nav-open .system-dashboard-wrapper,html body.kreezby-docked.kreezby-docked .core-viewport-wrapper,html body.kreezby-docked.kreezby-docked .system-dashboard-wrapper{padding-left:0!important}</style>
+</head>
+<body class="retailer-issue-page">
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img class="brand-kreezby-logo" src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <div class="user-dropdown">
+            <button class="user-dropdown-pill" type="button" id="user-dropdown-trigger">Retailer ▾</button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                <a href="report_issue-portal.html" class="dropdown-item">Report Issue</a>
+                <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="system-dashboard-wrapper">
+    <turbo-frame id="kreezby-main-content" class="kreezby-turbo-main">
+        <main class="workspace-canvas">
+        <section class="retailer-issue-layout" aria-label="Report an issue">
+            <aside class="retailer-issue-aside">
+                <p class="retailer-issue-kicker">The Crinkle Factory</p>
+                <h1>Report an Issue</h1>
+                <p class="retailer-issue-lead">Orders, deliveries, payments, or stock. Include the date so the team can find the record.</p>
+                <ul class="retailer-issue-points">
+                    <li>Pick the date of the order or delivery.</li>
+                    <li>Choose the issue type that matches the problem.</li>
+                    <li>A screenshot or invoice photo helps the review.</li>
+                </ul>
+            </aside>
+            <form class="report-form retailer-issue-form report-panel" onsubmit="submitIssue(event, 'Retailer');">
+                <div class="retailer-issue-fields">
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <label for="retailer-name">Full Name</label>
+                            <input id="retailer-name" name="fullName" type="text" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="retailer-email">Email / Phone</label>
+                            <input id="retailer-email" name="contact" type="text" placeholder="you@example.com or 0917 123 4567" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="retailer-store">Retailer / Store Name</label>
+                            <input id="retailer-store" name="storeName" type="text" value="Retailer" readonly>
+                        </div>
+                        <div class="form-row">
+                            <label for="retailer-date">Date</label>
+                            <input id="retailer-date" name="issueDate" type="date" required>
+                        </div>
+                        <div class="form-row full-width">
+                            <label for="retailer-issue-type">Issue Type</label>
+                            <select id="retailer-issue-type" name="issueType" required>
+                                <option value="">Select issue type</option>
+                                <option>Delivery / Tracking</option>
+                                <option>Payment / Invoice</option>
+                                <option>Stock Availability</option>
+                                <option>Order Confirmation</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="retailer-description">Issue Description</label>
+                            <textarea id="retailer-description" name="description" placeholder="Describe the issue and how it affects your order or delivery." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <label for="retailer-steps">Additional Notes</label>
+                            <textarea id="retailer-steps" name="notes" placeholder="Dates, quantities, or other reference numbers."></textarea>
+                        </div>
+                        <div class="form-row full-width">
+                            <label for="retailer-attachment">Screenshot or invoice <span>optional</span></label>
+                            <input id="retailer-attachment" name="attachment" type="file">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Submit Report</button>
+                    <a href="retailer-portal.html" class="btn-secondary">Back to home</a>
+                </div>
+            </form>
+        </section>
+        <script src="../js/kreezby-issue-reports.js?v=20260924c"></script>
+        <script>
+        // Date picker: no future dates.
+        (function () {
+            var input = document.getElementById('retailer-date');
+            if (!input) return;
+            var d = new Date();
+            var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+            input.max = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        })();
+        function issueDateLabel(value) {
+            if (!value) return '';
+            var d = new Date(value + 'T12:00:00');
+            return isNaN(d.getTime()) ? value : 'Date: ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        function submitIssue(event, role) {
+            event.preventDefault();
+            var form = event.target;
+            var file = form.attachment && form.attachment.files && form.attachment.files[0];
+            if (window.KreezbyIssueReports) {
+                KreezbyIssueReports.add({
+                    role: role,
+                    submittedBy: (form.fullName && form.fullName.value) || '',
+                    contact: (form.contact && form.contact.value) || '',
+                    issueType: (form.issueType && form.issueType.value) || 'Other',
+                    reference: issueDateLabel(form.issueDate && form.issueDate.value) || (form.storeName && form.storeName.value) || '',
+                    description: (form.description && form.description.value) || '',
+                    notes: (form.notes && form.notes.value) || '',
+                    attachmentName: file ? file.name : '',
+                    status: 'New'
+                });
+            }
+            alert('Issue report submitted.');
+            window.location.href = 'retailer-portal.html';
+        }
+        </script>
+        </main>
+    </turbo-frame>
+</div>
+<script src="../js/sidebar-toggle.js?v=20261010dash"></script>
+<script src="../js/retailer-nav.js?v=20261025menu"></script>
+<script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+
+    <script src="../js/nav-avatar.js?v=20261030av"></script>
+</body>
+</html>

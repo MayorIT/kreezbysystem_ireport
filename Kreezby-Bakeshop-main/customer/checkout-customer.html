@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+<script src="../js/customer-session-guard.js?v=20261030own"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreezby Bakeshop - Checkout</title>
+    <link rel="stylesheet" href="../css/pages/customer/checkout-customer.css?v=20261026pickup">
+    <link rel="stylesheet" href="../css/shared/kreezby-mobile.css?v=20261020icon2">
+    <link rel="stylesheet" href="../css/shared/customer-phone-shop.css?v=20261020nav">
+    <link rel="stylesheet" href="../css/shared/payment-method-selector.css">
+    <link rel="stylesheet" href="../css/shared/payment-summary.css">
+    <link rel="stylesheet" href="../css/shared/customer-site-header.css?v=20261005brand">
+    <link rel="stylesheet" href="../css/shared/customer-favorites-popup.css?v=20261010tabs">
+<style>
+.paymongo-apps{margin-top:16px;padding-top:14px;border-top:1px dashed #d8d2cb}
+.paymongo-apps__title{margin:0 0 10px;font-weight:600;color:#3e2723;font-size:14px}
+.paymongo-apps__row{display:flex;flex-wrap:wrap;gap:10px}
+.paymongo-app-btn{flex:1 1 140px;min-height:44px;padding:10px 16px;border:0;border-radius:10px;font-weight:700;font-size:15px;color:#fff;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.paymongo-app-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.paymongo-app-btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.paymongo-app-btn--gcash{background:#007dfe}
+.paymongo-app-btn--maya{background:#0b8f4a}
+.paymongo-app-btn--other{background:#3e2723}
+.paymongo-apps__note{margin:8px 0 0;font-size:12px;color:#6d5d57}
+</style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo-area" href="customer.html">
+            <img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo">
+        </a>
+        <nav class="nav-actions" aria-label="Customer account">
+            <a class="nav-btn" data-nav="home" href="customer.html">
+                <span class="nav-btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+                </span>
+                <span class="nav-btn__label">Home</span>
+            </a>
+            <a class="nav-btn notifications-trigger-btn" data-nav="favorites" href="customer.html?open=favorites">
+                <span class="nav-btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.33-8.2C.7 9.9 1.53 5.68 5.53 4.6c2.23-.6 4.27.23 5.47 1.93 1.2-1.7 3.24-2.53 5.47-1.93 4 1.08 4.83 5.3 2.86 8.2C18.7 16.65 12 21 12 21z"/></svg>
+                </span>
+                <span class="nav-btn__label">Favorites</span>
+                <span class="notifications-trigger-badge" id="favorites-trigger-badge" hidden>0</span>
+            </a>
+            <a class="nav-btn orders-trigger-btn" data-nav="orders" href="customer.html?open=orders" aria-label="Order Notification">
+                <span class="nav-btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm7-5.5V11a7 7 0 1 0-14 0v5.5L3 18v1h18v-1l-2-1.5z"/></svg>
+                </span>
+                <span class="nav-btn__label">Order Notification</span>
+                <span class="notifications-trigger-badge" id="orders-trigger-badge" hidden>0</span>
+            </a>
+            <a class="nav-btn profile-trigger-btn" data-nav="profile" href="customer.html?open=profile">
+                <span class="nav-btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12zm0 2.2c-3.5 0-8.2 1.7-8.2 5.1V21h16.4v-1.7c0-3.4-4.7-5.1-8.2-5.1z"/></svg>
+                </span>
+                <span class="nav-btn__label">My Profile</span>
+            </a>
+            <a class="nav-btn cart-toggle-btn" data-nav="cart" href="customer.html?open=cart" aria-label="Cart">
+                <span class="nav-btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1.5 13H5.5L4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z"/></svg>
+                </span>
+                <span class="nav-btn__label">Cart</span>
+                <span class="notifications-trigger-badge" id="global-cart-count" hidden>0</span>
+            </a>
+            <div class="user-dropdown-wrapper">
+                <button class="nav-btn" type="button" id="user-dropdown-trigger" data-nav="customer">
+                    <span class="nav-btn__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 5a3 3 0 1 1-3 3 3 3 0 0 1 3-3zm0 12.2a7.2 7.2 0 0 1-5.4-2.4 5.5 5.5 0 0 1 10.8 0A7.2 7.2 0 0 1 12 19.2z"/></svg>
+                    </span>
+                    <span class="nav-btn__label">Customer</span>
+                    <span class="nav-btn__caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="user-dropdown-menu" id="user-dropdown-menu">
+                    <a href="inbox-customer.html" class="dropdown-item">Help Center</a>
+                    <a href="report_issue-customer.html" class="dropdown-item">Report Issue</a>
+                    <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="checkout-container">
+        <div class="checkout-main">
+            <div class="checkout-section checkout-section--fulfillment">
+                <h2 class="section-title">How do you want to get your order?</h2>
+                <div class="fulfillment-options" role="radiogroup" aria-label="Delivery or pick-up">
+                    <label class="fulfillment-option is-selected">
+                        <input type="radio" name="fulfillment" value="delivery" checked>
+                        <span class="fulfillment-option__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 13.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+                        </span>
+                        <span class="fulfillment-option__body">
+                            <strong>Delivery</strong>
+                            <small>J&amp;T delivery fee applies</small>
+                        </span>
+                    </label>
+                    <label class="fulfillment-option">
+                        <input type="radio" name="fulfillment" value="pickup">
+                        <span class="fulfillment-option__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 8.5V20h14V8.5"/><path d="M9 20v-6h6v6"/></svg>
+                        </span>
+                        <span class="fulfillment-option__body">
+                            <strong>Pick up</strong>
+                            <small>No delivery fee</small>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h2 class="section-title" id="contact-section-title">Shipping Information</h2>
+                <div class="shipping-grid">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="09XX XXX XXXX" required>
+                    </div>
+                </div>
+
+                <div class="pickup-panel" id="pickup-panel" hidden>
+                    <div class="shipping-grid">
+                        <div class="form-group">
+                            <label for="pickup-date">Pick-up Date</label>
+                            <input type="date" id="pickup-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-time">Pick-up Time</label>
+                            <select id="pickup-time"><option value="">Choose a date first</option></select>
+                            <small class="pickup-hint" style="display:block;margin-top:4px;color:#6b7280">Pick-up windows are 15 minutes. Your order is usually ready in 15-20 minutes.</small>
+                        </div>
+                    </div>
+                    <div class="pickup-contact">
+                        <strong>Pick up at Kreezby Bakeshop</strong>
+                        <span>We'll have your order ready at the time you choose. For directions or changes, contact Kreezby:</span>
+                        <span class="pickup-contact__line">📞 <a href="tel:09219574748">0921 957 4748</a></span>
+                        <span class="pickup-contact__line">✉️ <a href="mailto:kreezbyph@gmail.com">kreezbyph@gmail.com</a></span>
+                    </div>
+                </div>
+
+                <div class="form-group" id="address-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" placeholder="Enter your complete delivery address" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="notes" id="notes-label">Delivery Notes (Optional)</label>
+                    <textarea id="notes" rows="2" placeholder="Any special instructions for delivery"></textarea>
+                </div>
+            </div>
+
+            <div class="checkout-section checkout-section--payment">
+                <div class="payment-method-selector" id="payment-selector" data-payment-selector data-default-id="paymongo">
+                    <div class="payment-method-selector__header">
+                        <h3 class="payment-method-selector__title">Payment Method</h3>
+                    </div>
+
+                    <div class="payment-method-selector__list" role="radiogroup" aria-label="Payment method">
+                        <div class="payment-method-selector__item is-selected" data-payment-id="paymongo" tabindex="0" aria-checked="true">
+                            <div class="payment-method-selector__icon" aria-hidden="true">
+                                <img src="../assets/payments/qrph.svg" alt="QR Ph">
+                            </div>
+                            <div class="payment-method-selector__body">
+                                <p class="payment-method-selector__label">QR Ph</p>
+                                <p class="payment-method-selector__desc">Scan to pay with any QR Ph app</p>
+                            </div>
+                            <div class="payment-method-selector__radio" aria-hidden="true"><span class="payment-method-selector__dot"></span></div>
+                        </div>
+                        <div class="payment-method-selector__item" data-payment-id="cash_on_delivery" tabindex="-1" aria-checked="false">
+                            <div class="payment-method-selector__icon" aria-hidden="true">
+                                <img src="../assets/payments/cash.svg" alt="Cash">
+                            </div>
+                            <div class="payment-method-selector__body">
+                                <p class="payment-method-selector__label">Cash on delivery</p>
+                                <p class="payment-method-selector__desc">Pay when the order arrives</p>
+                            </div>
+                            <div class="payment-method-selector__radio" aria-hidden="true"><span class="payment-method-selector__dot"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-section gcash-pay-panel" id="paymongo-section">
+                    <div class="paymongo-layout">
+                        <div class="paymongo-layout__copy">
+                            <h3 class="qr-title">QR Ph</h3>
+                            <p class="gcash-pay-lead">Scan the QR Ph code with any participating bank or e-wallet app. Complete the payment there. This page checks every 5 seconds.</p>
+                            <div class="form-group">
+                                <label for="paymongo-email">Email for the receipt</label>
+                                <input type="email" id="paymongo-email" placeholder="name@email.com" autocomplete="email">
+                            </div>
+                            <p class="qr-instructions" id="paymongo-status">Enter your email, then show the QR code.</p>
+                            <button type="button" class="paymongo-open-btn" id="paymongo-pay-btn">
+                                <span class="paymongo-open-btn__icon" aria-hidden="true">₱</span>
+                                <span class="paymongo-open-btn__label">Show QR code</span>
+                            </button>
+                        </div>
+                        <div class="paymongo-qr-frame" hidden>
+                            <img id="paymongo-qr" class="paymongo-qr" alt="QR Ph code" hidden>
+                            <div class="paymongo-qr-save" id="paymongo-qr-save" hidden>
+                                <a class="paymongo-save-btn" id="paymongo-qr-download" href="#" download="kreezby-qr.png">Download QR code</a>
+                                <ol class="paymongo-phone-steps">
+                                    <li>Tap <strong>Download QR code</strong> (or press and hold the QR and choose Save image).</li>
+                                    <li>Open <strong>GCash</strong> (or Maya or your bank app), tap <strong>Pay QR</strong>, then <strong>Upload QR</strong> and pick the saved image.</li>
+                                    <li>Pay the exact amount. Your order is already saved as <strong>Awaiting payment</strong> and turns <strong>Paid</strong> by itself.</li>
+                                </ol>
+                                <p class="paymongo-order-note" id="paymongo-order-note"></p>
+                                <button type="button" class="paymongo-cancel-btn" id="paymongo-cancel-order" hidden style="margin-top:10px;width:100%;padding:11px 14px;border:1px solid #d92d20;background:#fff;color:#b42318;border-radius:10px;font-weight:600;cursor:pointer">Cancel payment and order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-section gcash-pay-panel" id="cod-section">
+                    <h3 class="qr-title">Cash on delivery</h3>
+                    <p class="gcash-pay-lead">Pay the order total in cash when the parcel arrives. Kreezby verifies the payment after the cash is collected.</p>
+                    <p class="qr-instructions">
+                        1. Place the order with cash on delivery selected<br>
+                        2. Prepare the exact amount: <strong id="cod-amount">₱0.00</strong><br>
+                        3. Hand the cash to the courier or the shop on delivery<br>
+                        4. The payment is marked verified after the cash is collected
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-sidebar">
+            <div class="checkout-ad-banner">
+                <a class="checkout-ad-link" href="become-a-partner.html" aria-label="Learn more about partnering with Kreezby. Opens partnership inquiry page.">
+                    <img src="ad/ad-customer.jpg" alt="Want to carry our chocolate crinkles? Become a Kreezby retailer today.">
+                    <span class="checkout-ad-cta">Interested? Learn more &amp; contact us</span>
+                </a>
+            </div>
+            <div class="payment-summary" id="payment-summary" data-payment-summary>
+                <div class="payment-summary__header">
+                    <h3 class="payment-summary__title" data-ps-title>Order Summary</h3>
+                </div>
+                <div class="payment-summary__body">
+                    <div class="payment-summary__list">
+                        <div class="payment-summary__row payment-summary__row--method">
+                            <span class="payment-summary__label">Payment Method</span>
+                            <div class="payment-summary__method">
+                                <span class="payment-summary__method-icon" data-ps-payment-icon aria-hidden="true"><img src="../assets/payments/qrph.svg" alt="QR Ph"></span>
+                                <span class="payment-summary__method-name" data-ps-payment-name>QR Ph</span>
+                            </div>
+                        </div>
+                        <div data-ps-items></div>
+                        <div class="payment-summary__separator" aria-hidden="true"></div>
+                        <div class="payment-summary__row payment-summary__row--total">
+                            <span class="payment-summary__total-label" data-ps-total-label>Total</span>
+                            <span class="payment-summary__total-value" data-ps-total-value id="total-amount">?0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-summary__actions">
+                    <button type="button" class="checkout-btn" id="place-order-btn" onclick="placeOrder()" disabled>
+                        Place Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/payment-summary.js?v=20261010logos"></script>
+    <script src="../js/payment-method-selector.js"></script>
+    <script src="../js/checkout-customer.js?v=20261115rcpt"></script>
+    <script src="../js/customer-stock.js?v=20261025asst"></script>
+    <script src="../js/customer-orders.js?v=20261030seen"></script>
+    <script src="../js/customer-site-header.js?v=20260928hdr"></script>
+    <script src="../js/expanding-tabs.js?v=20260925sm"></script>
+    <script src="../js/customer-favorites-popup.js?v=20261023p165"></script>
+    <script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+    <script src="../js/customer-phone-shop.js?v=20261026orders"></script>
+    <script src="../js/nav-avatar.js?v=20261030av"></script>
+</body>
+</html>

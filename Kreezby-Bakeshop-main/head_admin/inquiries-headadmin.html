@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <title>Head Admin — Partnership Inquiries</title>
+    <link rel="stylesheet" href="../css/pages/it_kreezby/issue-reports.css?v=20261010inquiry2">
+    <link rel="stylesheet" href="../css/pages/admin/admin.css">
+    <link rel="stylesheet" href="../css/shared/admin-icon-sidebar.css?v=20260927active">
+    <link rel="stylesheet" href="../css/shared/expandable-nav-tabs.css">
+    <link rel="stylesheet" href="../css/pages/head_admin/head-admin.css?v=20260927slide">
+    <link rel="stylesheet" href="../css/shared/kreezby-mobile.css?v=20261020icon2">
+</head>
+<body>
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <div class="expandable-nav-tabs">
+        </div>
+        <button type="button" class="notification-pill" aria-label="Notifications">🔔</button>
+        <div class="user-dropdown">
+            <button type="button" class="user-dropdown-pill" id="user-dropdown-trigger">
+                <span style="background:#fff; width:18px; height:18px; border-radius:50%; display:inline-block;"></span>
+                Head Admin ▾
+            </button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                                <a href="../auth/log_in.html" class="dropdown-item" id="head-admin-logout">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="core-viewport-wrapper">
+    <aside class="dark-sidebar-panel" aria-label="Head Admin navigation"></aside>
+    <main class="workspace-view-canvas">
+        <div class="page-shell">
+            <div class="report-panel report-center">
+                <div class="report-header">
+                    <div class="report-header-copy">
+                        <span class="report-kicker">Partnership Queue</span>
+                        <h1>Inquiries received</h1>
+                        <p>Every “Partner with Kreezby” form from checkout lands here.</p>
+                    </div>
+                    <div class="report-highlights" role="group" aria-label="Filter by status">
+                        <button type="button" class="report-highlight-chip is-active" data-status-filter="">All inquiries</button>
+                        <button type="button" class="report-highlight-chip" data-status-filter="New">New</button>
+                        <button type="button" class="report-highlight-chip" data-status-filter="In Progress">In Progress</button>
+                        <button type="button" class="report-highlight-chip" data-status-filter="Resolved">Resolved</button>
+                    </div>
+                </div>
+
+                <div class="report-body">
+                    <div class="inbox-stats" aria-label="Inquiry counts">
+                        <div class="inbox-stat"><span>New</span><strong id="stat-new">0</strong></div>
+                        <div class="inbox-stat"><span>In Progress</span><strong id="stat-progress">0</strong></div>
+                        <div class="inbox-stat"><span>Resolved</span><strong id="stat-resolved">0</strong></div>
+                    </div>
+
+                    <div class="report-layout">
+                        <section class="inbox-list-card" aria-label="Received inquiries">
+                            <div class="form-section-head">
+                                <h2>Inquiry list</h2>
+                                <p>Select a row to read the full request and update status.</p>
+                            </div>
+                            <table class="inbox-table data-display-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket</th>
+                                        <th>Interest</th>
+                                        <th>From</th>
+                                        <th>Business</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inquiries-tbody"></tbody>
+                            </table>
+                            <div class="empty-state" id="inquiries-empty" hidden>No partnership inquiries yet. Checkout ad submissions will appear here.</div>
+                        </section>
+
+                        <aside class="report-side-panel" aria-label="Inquiry review">
+                            <div class="support-card support-card-primary" id="inquiry-detail">
+                                <span class="support-card-kicker">Inquiry detail</span>
+                                <h3>Select an inquiry</h3>
+                                <p>Click a row to read the partnership request and update its status.</p>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/kreezby-partner-inquiries.js"></script>
+<script src="../js/kreezby-partner-inquiries-inbox.js?v=20261010inquiry3"></script>
+<script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+<script src="../js/admin-sidebar.js?v=20261022menu4"></script>
+<script src="../js/sidebar-toggle.js?v=20260927row"></script>
+<script>
+document.getElementById('head-admin-logout').addEventListener('click', function () {
+    try { localStorage.removeItem('kreezby_session'); sessionStorage.removeItem('kreezby_current_admin'); } catch (e) {}
+});
+</script>
+</body>
+</html>

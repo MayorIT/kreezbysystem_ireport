@@ -1,0 +1,29 @@
+{
+  "name": "kreezby-bakeshop-zero-data",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MayorIT/Kreezby-Bakeshop-zero-data.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MayorIT/Kreezby-Bakeshop-zero-data/issues"
+  },
+  "homepage": "https://github.com/MayorIT/Kreezby-Bakeshop-zero-data#readme",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "mongodb": "^7.7.0",
+    "qrcode": "^1.5.4"
+  }
+}

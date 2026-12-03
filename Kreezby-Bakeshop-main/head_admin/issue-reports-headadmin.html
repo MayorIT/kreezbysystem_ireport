@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <title>Head Admin — Report Center</title>
+    <link rel="stylesheet" href="../css/pages/it_kreezby/issue-reports.css?v=20261010center2">
+    <link rel="stylesheet" href="../css/pages/admin/admin.css">
+    <link rel="stylesheet" href="../css/shared/admin-icon-sidebar.css?v=20260927active">
+    <link rel="stylesheet" href="../css/shared/expandable-nav-tabs.css">
+    <link rel="stylesheet" href="../css/pages/head_admin/head-admin.css?v=20260927slide">
+    <link rel="stylesheet" href="../css/shared/kreezby-mobile.css?v=20261020icon2">
+</head>
+<body>
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+
+<header class="top-navbar-node">
+    <div class="brand-logo-panel"><img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+    <div class="top-nav-links-right">
+        <div class="expandable-nav-tabs">
+        </div>
+        <button type="button" class="notification-pill" aria-label="Notifications">🔔</button>
+        <div class="user-dropdown">
+            <button type="button" class="user-dropdown-pill" id="user-dropdown-trigger">
+                <span style="background:#fff; width:18px; height:18px; border-radius:50%; display:inline-block;"></span>
+                Head Admin ▾
+            </button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                <a href="../auth/log_in.html" class="dropdown-item" id="head-admin-logout">↩ Log Out</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="core-viewport-wrapper">
+    <aside class="dark-sidebar-panel" aria-label="Head Admin navigation"></aside>
+    <main class="workspace-view-canvas">
+        <div class="page-shell">
+            <div class="report-panel report-center">
+                <div class="report-header">
+                    <div class="report-header-copy">
+                        <span class="report-kicker">Incoming reports</span>
+                        <h1>Report Center</h1>
+                        <p>Retailers and customers send issues here. Review the list and resolve each report.</p>
+                    </div>
+                    <div class="report-highlights" role="group" aria-label="Filter by status">
+                        <button type="button" class="report-highlight-chip is-active" data-status-filter="">All reports</button>
+                        <button type="button" class="report-highlight-chip" data-status-filter="New">New</button>
+                        <button type="button" class="report-highlight-chip" data-status-filter="In Progress">In Progress</button>
+                        <button type="button" class="report-highlight-chip" data-status-filter="Resolved">Resolved</button>
+                    </div>
+                </div>
+                <div class="report-body">
+                    <div class="inbox-stats" aria-label="Issue report counts">
+                        <div class="inbox-stat"><span>New</span><strong id="stat-new">0</strong></div>
+                        <div class="inbox-stat"><span>In Progress</span><strong id="stat-progress">0</strong></div>
+                        <div class="inbox-stat"><span>Resolved</span><strong id="stat-resolved">0</strong></div>
+                    </div>
+                    <div class="report-layout">
+                        <section class="inbox-list-card" aria-label="Received issue reports">
+                            <div class="form-section-head">
+                                <h2>Report list</h2>
+                                <p>Select a row to read the issue, then resolve it.</p>
+                            </div>
+                            <table class="inbox-table data-display-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket</th>
+                                        <th>Type</th>
+                                        <th>From</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Resolve</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="received-issues-tbody"></tbody>
+                            </table>
+                            <div class="empty-state" id="received-issues-empty" hidden>No retailer or customer reports yet.</div>
+                        </section>
+                        <aside class="report-side-panel" aria-label="Issue review">
+                            <div class="support-card support-card-primary" id="received-issue-detail"></div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/kreezby-issue-reports.js?v=20261010issues"></script>
+<script src="../js/admin-permissions.js?v=20261020menu"></script>
+<script src="../js/kreezby-received-issues.js?v=20261010review"></script>
+<script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+<script src="../js/admin-sidebar.js?v=20261022menu4"></script>
+<script src="../js/sidebar-toggle.js?v=20261010dash"></script>
+<script>
+document.getElementById('head-admin-logout').addEventListener('click', function () {
+    try { localStorage.removeItem('kreezby_session'); sessionStorage.removeItem('kreezby_current_admin'); } catch (e) {}
+});
+</script>
+</body>
+</html>

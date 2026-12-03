@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png?v=20261018tab">
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png?v=20261018tab">
+    <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=20261018tab">
+
+<script src="../js/kreezby-db-sync.js?v=20261027stock1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <link rel="stylesheet" href="../css/shared/kreezby-turbo-nav.css">
+    <title>Kreezby Bakeshop - Profile (Staff)</title>
+    <link rel="stylesheet" href="../css/pages/staff/alert-staff.css">
+    <link rel="stylesheet" href="../css/shared/portal-shell-layout.css?v=20261010palette">
+    <link rel="stylesheet" href="../css/shared/admin-icon-sidebar.css?v=20260927active">
+    <link rel="stylesheet" href="../css/shared/portal-profile.css?v=20261015layout6">
+</head>
+<body>
+<script>try{if(localStorage.getItem('kreezbySidebarCollapsed')==='1')document.body.classList.add('sidebar-collapsed');}catch(e){}</script>
+    <header class="top-navbar-node">
+        <div class="brand-logo-panel"><img src="../assets/logo/kreezby-logo.png" alt="Kreezby logo"></div>
+        <div class="top-nav-links-right">
+            <div class="user-dropdown">
+                <button type="button" class="user-dropdown-pill" id="user-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Staff ▾</button>
+                <div class="user-dropdown-menu" id="user-dropdown-menu">
+                    <a href="profile-staff.html" class="dropdown-item" data-profile-link="1">Profile</a>
+                    <a href="report_issue-staff.html" class="dropdown-item">Report Issue</a>
+                    <a href="../auth/log_in.html" class="dropdown-item">↩ Log Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="core-viewport-wrapper">
+        <aside class="dark-sidebar-panel" aria-label="Staff navigation"></aside>
+        <turbo-frame id="kreezby-main-content" class="kreezby-turbo-main">
+        <main class="workspace-view-canvas">
+            <div class="portal-profile" id="portal-profile">
+                <section class="portal-profile__hero">
+                    <div class="portal-profile__avatar-block">
+                        <div class="portal-profile__avatar" id="profile-avatar-preview" aria-hidden="true">S</div>
+                        <button type="button" class="secondary portal-profile__photo-btn" id="profile-photo-btn">Change photo</button>
+                        <input type="file" id="profile-avatar-input" accept="image/*" hidden>
+                    </div>
+                    <div class="portal-profile__hero-copy">
+                        <p class="portal-profile__kicker">Account</p>
+                        <h2 class="portal-profile__name" id="profile-display-name">Account</h2>
+                        <p class="portal-profile__meta">
+                            <span class="portal-profile__chip" id="profile-role-chip" hidden></span>
+                            <span class="portal-profile__handle" id="profile-handle" hidden></span>
+                        </p>
+                        <p class="portal-profile__lead">Update the name and contact details for this account.</p>
+                        <p id="profile-account-note" class="portal-profile__note" hidden></p>
+                    </div>
+                </section>
+                <section class="portal-profile__card">
+                    <div class="portal-profile__card-head">
+                        <h3>Personal details</h3>
+                        <p>Name and contact information used across the portal.</p>
+                    </div>
+                    <div class="portal-profile__fields">
+                        <label class="portal-profile__field--wide">
+                            <span class="portal-profile__label-row"><span>Full name</span></span>
+                            <input id="profile-full-name" type="text" autocomplete="name">
+                        </label>
+                        <label>
+                            <span class="portal-profile__label-row"><span>Email</span></span>
+                            <input id="profile-email" type="email" autocomplete="email">
+                        </label>
+                        <label>
+                            <span class="portal-profile__label-row"><span>Contact number</span></span>
+                            <input id="profile-phone" type="tel" autocomplete="tel">
+                        </label>
+                        <label>
+                            <span class="portal-profile__label-row"><span>Username</span><span class="portal-profile__lock">Read only</span></span>
+                            <input id="profile-username" type="text" disabled>
+                        </label>
+                        <label>
+                            <span class="portal-profile__label-row"><span>Role</span><span class="portal-profile__lock">Read only</span></span>
+                            <input id="profile-role" type="text" disabled>
+                        </label>
+                        <label id="profile-department-wrap">
+                            <span class="portal-profile__label-row"><span>Department</span><span class="portal-profile__lock">Read only</span></span>
+                            <input id="profile-department" type="text" disabled>
+                        </label>
+                    </div>
+                    <div class="portal-profile__footer">
+                        <p class="portal-profile__status" id="profile-status" role="status"></p>
+                        <button type="button" id="profile-save">Save profile</button>
+                    </div>
+                </section>
+                <section class="portal-profile__card portal-profile__notify">
+                    <div class="portal-profile__notify-copy">
+                        <h3>Threshold alerts</h3>
+                        <p id="profile-notify-state">Threshold alerts turn on by themselves for Admin, Head Admin, and Staff. They show in the notification bell and on the Alert page.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+        </turbo-frame>
+    </div>
+    <script src="../js/maintenance-settings.js?v=20261018accounts"></script>
+    <script src="../js/browser-alerts.js?v=20261020bell"></script>
+    <script src="../js/portal-profile.js?v=20261015layout6"></script>
+    <script src="../js/staff-permissions.js?v=20261022menu4"></script>
+    <script src="../js/user-dropdown-nav.js?v=20261022menu5"></script>
+    <script src="../js/staff-sidebar.js?v=20261022menu4"></script>
+    <script src="../js/sidebar-toggle.js?v=20261010dash"></script>
+    <script>
+        document.getElementById('profile-photo-btn').addEventListener('click', function () {
+            document.getElementById('profile-avatar-input').click();
+        });
+    </script>
+</body>
+</html>

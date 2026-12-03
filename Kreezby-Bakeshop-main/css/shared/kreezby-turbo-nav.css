@@ -1,0 +1,304 @@
+/* Facebook-style nav: persistent chrome, smooth main content */
+
+@view-transition {
+    navigation: auto;
+}
+
+html {
+    background-color: #f4f6f9;
+}
+
+/* Turbo frame must fill the flex row (replaces main as flex child) */
+.core-viewport-wrapper > turbo-frame#kreezby-main-content,
+.core-viewport-wrapper > .kreezby-turbo-main,
+.system-dashboard-wrapper > turbo-frame#kreezby-main-content,
+.system-dashboard-wrapper > .kreezby-turbo-main {
+    display: flex;
+    flex: 1 1 0%;
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+    width: auto;
+    max-width: none;
+    align-self: stretch;
+}
+
+turbo-frame#kreezby-main-content > main.workspace-view-canvas,
+.kreezby-turbo-main > main.workspace-view-canvas,
+#kreezby-main-content > main.workspace-view-canvas,
+turbo-frame#kreezby-main-content > main.workspace-canvas,
+.kreezby-turbo-main > main.workspace-canvas,
+#kreezby-main-content > main.workspace-canvas {
+    flex: 1 1 auto;
+    flex-grow: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Full-width page content inside the frame */
+turbo-frame#kreezby-main-content main.workspace-view-canvas > *,
+.kreezby-turbo-main main.workspace-view-canvas > * {
+    max-width: 100%;
+}
+
+/* Module screens fill the window the same way, including short displays. */
+body:has(.core-viewport-wrapper),
+body:has(.system-dashboard-wrapper) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+}
+
+body:has(.core-viewport-wrapper) .core-viewport-wrapper,
+body:has(.system-dashboard-wrapper) .system-dashboard-wrapper {
+    flex: 1 1 auto;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+body:has(.core-viewport-wrapper) main.workspace-view-canvas,
+body:has(.core-viewport-wrapper) main.workspace-canvas,
+body:has(.system-dashboard-wrapper) main.workspace-view-canvas,
+body:has(.system-dashboard-wrapper) main.workspace-canvas,
+body:has(.core-viewport-wrapper) .inbox-page-main,
+body:has(.system-dashboard-wrapper) .inbox-page-main {
+    flex: 1 1 auto;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: auto;
+}
+
+body:has(.core-viewport-wrapper) .inbox-chat-root,
+body:has(.system-dashboard-wrapper) .inbox-chat-root,
+body:has(.core-viewport-wrapper) .inbox-messenger,
+body:has(.system-dashboard-wrapper) .inbox-messenger {
+    flex: 1 1 auto;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100%;
+}
+
+/* Retailer only: short windows keep every module on the same scrolling shell. */
+html.kreezby-retailer-account body.kreezby-nav-open .core-viewport-wrapper > .kreezby-turbo-main,
+html.kreezby-retailer-account body.kreezby-nav-open .system-dashboard-wrapper > .kreezby-turbo-main {
+    margin-left: 0 !important;
+    width: auto !important;
+}
+
+html.kreezby-retailer-account aside.sidebar-panel.kreezby-icon-sidebar .kreezby-sidebar-nav {
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.kreezby-retailer-account .kreezby-sidebar-nav-icon {
+    pointer-events: none;
+}
+
+/* Short desktop windows only: on phones (narrow) the welcome stays one column. */
+@media (max-height: 820px) and (min-width: 861px) {
+    html.kreezby-retailer-account body.kreezby-retailer-home:has(#admin-dashboard-root) #admin-dashboard-root .admin-home-stage {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    html.kreezby-retailer-account body.kreezby-retailer-home .admin-home-photo,
+    html.kreezby-retailer-account body.kreezby-retailer-home .admin-home-copy {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Persistent shell — no animation (Facebook keeps nav fixed) */
+.top-navbar-node {
+    view-transition-name: kreezby-top-nav;
+}
+
+aside.dark-sidebar-panel.kreezby-icon-sidebar,
+aside.dark-sidebar-panel,
+aside.sidebar-panel {
+    view-transition-name: kreezby-sidebar;
+}
+
+turbo-frame#kreezby-main-content,
+#kreezby-main-content {
+    view-transition-name: kreezby-main;
+}
+
+::view-transition-old(kreezby-top-nav),
+::view-transition-new(kreezby-top-nav),
+::view-transition-old(kreezby-sidebar),
+::view-transition-new(kreezby-sidebar) {
+    animation: none;
+    mix-blend-mode: normal;
+    height: 100%;
+}
+
+::view-transition-old(kreezby-main),
+::view-transition-new(kreezby-main) {
+    animation-duration: 0.2s;
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+::view-transition-old(kreezby-main) {
+    animation-name: kreezby-main-out;
+}
+
+::view-transition-new(kreezby-main) {
+    animation-name: kreezby-main-in;
+}
+
+@keyframes kreezby-main-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes kreezby-main-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Maintenance in-page tabs */
+#maintenance-grid-workspace-root {
+    transition: opacity 0.18s cubic-bezier(0.33, 1, 0.68, 1), transform 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+#maintenance-grid-workspace-root.is-fading {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+}
+
+.maintenance-tab-link {
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+/* Hide turbo progress bar — Facebook doesn't show one */
+.turbo-progress-bar {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+}
+
+/* Click feedback */
+button,
+[role="button"],
+.stat-card,
+.kreezby-sidebar-nav-item,
+.top-nav-item,
+.maintenance-tab-link,
+.po-order-tab,
+.bo-order-tab {
+    transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+button:active:not(:disabled),
+.stat-card:active,
+.kreezby-sidebar-nav-item:active,
+.top-nav-item:active,
+.maintenance-tab-link:active,
+.po-order-tab:active,
+.bo-order-tab:active {
+    transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    ::view-transition-old(kreezby-main),
+    ::view-transition-new(kreezby-main) {
+        animation: none !important;
+    }
+
+    #maintenance-grid-workspace-root {
+        transition: none;
+    }
+}
+
+/* ===== Sidebar stays put: no fade, slide or resize animation when moving between pages ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none !important;
+}
+::view-transition-group(kreezby-sidebar),
+::view-transition-group(kreezby-top-nav) {
+    animation: none !important;
+}
+::view-transition-old(kreezby-sidebar),
+::view-transition-old(kreezby-top-nav) {
+    display: none !important;
+}
+::view-transition-new(kreezby-sidebar),
+::view-transition-new(kreezby-top-nav) {
+    animation: none !important;
+    opacity: 1 !important;
+}
+aside.dark-sidebar-panel,
+aside.sidebar-panel,
+aside.dark-sidebar-panel *,
+aside.sidebar-panel * {
+    transition: none !important;
+    animation: none !important;
+}
+aside.dark-sidebar-panel,
+aside.sidebar-panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+body.sidebar-collapsed .kreezby-sidebar-nav-label { transition: none !important; }
+
+/* Phones: the welcome card fills the screen under the header (no empty space below it).
+   Plain selectors and vh first, so in-app browsers (Messenger, Facebook) apply it too.
+   The doubled id outranks the welcome stylesheet's phone rules (min-height 0, 220px photo). */
+@media (max-width: 860px) {
+    html body:not(.kz-none) #admin-dashboard-root#admin-dashboard-root {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: calc(100vh - 112px) !important;
+        min-height: calc(100dvh - 112px) !important;
+    }
+    html body:not(.kz-none) #admin-dashboard-root#admin-dashboard-root .admin-home,
+    html body:not(.kz-none) #admin-dashboard-root#admin-dashboard-root .admin-home-stage {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 auto !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+    html body:not(.kz-none) #admin-dashboard-root#admin-dashboard-root .admin-home-photo {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 55vh !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+    html body:not(.kz-none) #admin-dashboard-root#admin-dashboard-root .admin-home-photo img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: contain !important;
+        /* the photo has wide cream margins: zoom in a little so the pouches use the space */
+        transform: scale(1.2);
+    }
+}
+
+/* Every module scrolls: the content area always scrolls when it is taller than the window. */
+body:has(.core-viewport-wrapper) main.workspace-view-canvas,
+body:has(.core-viewport-wrapper) main.workspace-canvas,
+body:has(.system-dashboard-wrapper) main.workspace-view-canvas,
+body:has(.system-dashboard-wrapper) main.workspace-canvas {
+    overflow-y: auto !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: auto;
+}
